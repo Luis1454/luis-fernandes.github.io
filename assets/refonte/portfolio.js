@@ -989,6 +989,7 @@ void main(){
     window.addEventListener('contextmenu', this.onMenu);
     window.addEventListener('hashchange', this.onHash);
     this.sizes = new ResizeObserver(this.onResize); this.cds.forEach((s) => this.sizes.observe(s.querySelector('.scroll > div')));
+    document.fonts.ready.then(() => this.onResize());   // les polices changent les hauteurs mesurées
     this.fit();
     const start = slides.findIndex((s) => '#' + s.id === location.hash);
     if (start > 0) scrollTo(0, this.top(start));
@@ -996,13 +997,37 @@ void main(){
   }
   // fondu seulement si chaque section cd tient dans l'écran ; sinon (mobile, fenêtre basse) elles défilent
   fit() {
-    const fade = innerWidth > 900 && this.cds.every((s) => s.querySelector('.scroll > div').offsetHeight <= innerHeight + 4);
+    // clientHeight ne bouge pas quand la barre d'adresse du téléphone apparaît ou disparaît.
+    // Mise en page normale d'abord, puis compacte si une section dépasse ; si rien ne tient, on défile.
+    const fits = () => this.cds.every((s) => s.querySelector('.scroll > div').offsetHeight <= document.documentElement.clientHeight + 4);
+    this.wrap.classList.remove('compact');
+    let fade = fits();
+    if (!fade) {
+      this.wrap.classList.add('compact');
+      fade = fits();
+      if (!fade && innerWidth > 760) this.wrap.classList.remove('compact');
+    }
     const changed = fade !== this.wrap.classList.contains('fade');
     this.wrap.classList.toggle('fade', fade);
     if (!fade) this.cds.forEach((s) => { s.classList.remove('on', 'was'); delete s.dataset.frozen; });
+    this.snap(fade);
     // le passage d'une mise en page à l'autre déplace les sections : on reste sur celle qu'on lisait
     // (au chargement, sans cela, un lien direct arrivait sur la section d'avant)
     if (changed && this.cur > 0) scrollTo({ top: this.top(this.cur), behavior: 'instant' });
+  }
+  // accroche native : un élan de défilement s'arrête à la section suivante au lieu d'en passer plusieurs
+  snap(fade) {
+    const root = document.documentElement;
+    root.classList.toggle('snap-all', fade);
+    // l'accueil et le parcours ne retiennent pas : une seule zone d'accroche les couvre, on y défile librement
+    const before = (s) => this.slides.indexOf(s) < this.slides.indexOf(this.cds[0]);
+    this.slides.forEach((s) => s.classList.toggle('snapto', !before(s) && !(fade && this.cds.includes(s))));
+    if (!this.free) { this.free = document.createElement('i'); this.free.className = 'free'; this.free.setAttribute('aria-hidden', 'true'); document.body.append(this.free); }
+    this.free.style.height = Math.round(this.wrap.getBoundingClientRect().top + scrollY) + 'px';
+    // en fondu, les sections sont empilées au même endroit : des repères marquent où chacune s'affiche
+    this.marks = [...this.wrap.querySelectorAll(':scope > .mark')];
+    const seg = this.seg();
+    this.marks.forEach((m, k) => { m.hidden = !fade; m.style.top = (k ? (k + .3) * seg : 0) + 'px'; });
   }
   // longueur de défilement attribuée à chaque section cd
   seg() { return (this.wrap.offsetHeight - innerHeight) / this.cds.length; }
