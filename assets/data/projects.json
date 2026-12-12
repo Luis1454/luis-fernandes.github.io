@@ -11,8 +11,8 @@
       "Qt GCS",
       "Lock-Free RingBuffer"
     ],
-    "summary": "NASA Student Launch high-velocity telemetry pipeline with Doppler compensation, sub-millisecond FSM sync, and <20ms latency.",
-    "summary_fr": "Chaîne de télémétrie vol NASA Student Launch avec compensation Doppler, synchronisation FSM sous-milliseconde et latence <20ms.",
+    "summary": "NASA Student Launch high-velocity telemetry pipeline with Doppler compensation and sub-millisecond FSM sync.",
+    "summary_fr": "Chaîne de télémétrie vol NASA Student Launch avec compensation Doppler et synchronisation FSM sous-milliseconde.",
     "github": "https://github.com/Luis1454/LBR-26-Ground-Software",
     "screenshot": "assets/project-art/lbr-telemetry.png",
     "featured": true
@@ -26,11 +26,10 @@
     "languages": [
       "CUDA",
       "C++20",
-      "Octree",
-      "NPR-7150.2D"
+      "Octree"
     ],
-    "summary": "Massively parallel N-Body/SPH engine in CUDA for 100M particles. 92% VRAM bandwidth on RTX 4070; NASA NPR-7150.2D compliance.",
-    "summary_fr": "Moteur N-Body/SPH massivement parallèle en CUDA pour 100M particules. 92% de bande passante VRAM sur RTX 4070 ; normes NASA NPR-7150.2D.",
+    "summary": "Massively parallel N-Body/SPH engine in CUDA for 100M particles. 92% VRAM bandwidth on RTX 4070.",
+    "summary_fr": "Moteur N-Body/SPH massivement parallèle en CUDA pour 100M particules. 92% de bande passante VRAM sur RTX 4070.",
     "github": "https://github.com/Luis1454/BLITZAR",
     "screenshot": "assets/project-art/blitzar.png",
     "featured": true

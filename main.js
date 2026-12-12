@@ -216,8 +216,8 @@ const FEATURED_CARDS_I18N = {
   telemetry: {
     domain: { fr: "Télémétrie Aérospatiale // NASA Student Launch (USLI) · Long Beach Rocketry", en: "Aerospace & Flight Telemetry // NASA Student Launch (USLI) · Long Beach Rocketry" },
     punchline: {
-      fr: "Chaîne de réception télémétrique sol développée pour fusée haute puissance NASA Student Launch. Reconstruit les flux binaires bruités LoRa 915 MHz (Semtech SX1262) avec resynchronisation FSM sous-milliseconde, compensation Doppler et IPC zero-copy vers station sol Qt (<20ms de latence).",
-      en: "Ground-station telemetry reception pipeline engineered for high-power NASA Student Launch rocketry. Reconstructs noisy 915 MHz Semtech SX1262 LoRa bitstreams with sub-millisecond FSM frame synchronization, Doppler compensation, and zero-copy IPC into a Qt Ground Control Station with <20ms end-to-end latency."
+      fr: "Chaîne de réception télémétrique sol développée pour fusée haute puissance NASA Student Launch. Reconstruit les flux binaires bruités LoRa 915 MHz (Semtech SX1262) avec resynchronisation FSM sous-milliseconde, compensation Doppler et IPC zero-copy vers station sol Qt.",
+      en: "Ground-station telemetry reception pipeline engineered for high-power NASA Student Launch rocketry. Reconstructs noisy 915 MHz Semtech SX1262 LoRa bitstreams with sub-millisecond FSM frame synchronization, Doppler compensation, and zero-copy IPC into a Qt Ground Control Station."
     },
     specs: [
       { label: { fr: "Liaison RF", en: "RF Link" } },
@@ -230,8 +230,8 @@ const FEATURED_CARDS_I18N = {
   blitzar: {
     domain: { fr: "HPC Astrophysique & Simulation Numérique // Recherche Open-Source", en: "Astrophysical HPC & Numerical Simulation // Open-Source Research" },
     punchline: {
-      fr: "Moteur N-Body et hydrodynamique lissée (SPH) massivement parallèle en CUDA avec accélération spatiale Octree pour 100M particules. Optimisé en Structure-of-Arrays (SoA) et coalescing mémoire pour saturer 92% de la bande passante VRAM RTX 4070 ; conforme aux normes NASA NPR-7150.2D & STD-8739.8B.",
-      en: "Massively parallel N-Body and Smoothed-Particle Hydrodynamics (SPH) engine in CUDA with Octree spatial acceleration for 100M particles. Optimized via Structure-of-Arrays (SoA) and memory coalescing to achieve 92% of RTX 4070 VRAM bandwidth; validated under NASA NPR-7150.2D & NASA-STD-8739.8B engineering standards."
+      fr: "Moteur N-Body et hydrodynamique lissée (SPH) massivement parallèle en CUDA avec accélération spatiale Octree pour 100M particules. Optimisé en Structure-of-Arrays (SoA) et coalescing mémoire pour saturer 92% de la bande passante VRAM RTX 4070.",
+      en: "Massively parallel N-Body and Smoothed-Particle Hydrodynamics (SPH) engine in CUDA with Octree spatial acceleration for 100M particles. Optimized via Structure-of-Arrays (SoA) and memory coalescing to achieve 92% of RTX 4070 VRAM bandwidth."
     },
     specs: [
       { label: { fr: "Échelle Particules", en: "Particle Scale" } },
@@ -292,8 +292,8 @@ const TIMELINE_I18N = [
     date: { fr: "2025 – Présent", en: "2025 – Present" },
     badge: { fr: "Aérospatial · NASA USLI", en: "Aerospace · NASA USLI" },
     desc: {
-      fr: "Architecture d'un pipeline de télémétrie C++/LoRa à faible latence avec poursuite Doppler et station sol Qt. Reconstitution de flux binaires bruités 915 MHz Semtech SX1262 avec synchronisation FSM sous-milliseconde et anneau lock-free (<20ms de latence).",
-      en: "Architected low-latency C++/LoRa telemetry pipeline with Doppler tracking and Qt Ground Control Station. Reconstructs noisy 915 MHz Semtech SX1262 bitstreams with sub-millisecond FSM frame synchronization and lock-free ring buffer (<20ms latency)."
+      fr: "Architecture d'un pipeline de télémétrie C++/LoRa à faible latence avec poursuite Doppler et station sol Qt. Reconstitution de flux binaires bruités 915 MHz Semtech SX1262 avec synchronisation FSM sous-milliseconde et anneau lock-free.",
+      en: "Architected low-latency C++/LoRa telemetry pipeline with Doppler tracking and Qt Ground Control Station. Reconstructs noisy 915 MHz Semtech SX1262 bitstreams with sub-millisecond FSM frame synchronization and lock-free ring buffer."
     }
   },
   {
@@ -2001,8 +2001,8 @@ const MATCHER_PRESETS = {
   aerospace: {
     domain: { fr: "Télémétrie Aérospatiale & Logiciel de Vol", en: "Aerospace & Flight Telemetry" },
     text: {
-      fr: "Recherche un Ingénieur Logiciel Embarqué de Vol pour concevoir des pipelines déterministes C et C++20 de réception de télémétrie, des protocoles radio (Semtech SX1262 LoRa / RF 915 MHz) et des stations sol Qt. Expérience requise : acquisition de signal à faible latence, compensation Doppler, buffers lock-free, resynchronisation de trames FSM sous-milliseconde et normes de fiabilité logicielle spatiale NASA (NPR-7150.2D).",
-      en: "Looking for an Embedded Flight Software Engineer to design deterministic C and C++20 telemetry reception pipelines, radio communication protocols (Semtech SX1262 LoRa / RF 915 MHz), and Qt Ground Control Stations. Must have experience with low-latency signal acquisition, Doppler tracking, lock-free ring buffers, sub-millisecond FSM frame synchronization, and NASA space software reliability standards (NPR-7150.2D)."
+      fr: "Recherche un Ingénieur Logiciel Embarqué de Vol pour concevoir des pipelines déterministes C et C++20 de réception de télémétrie, des protocoles radio (Semtech SX1262 LoRa / RF 915 MHz) et des stations sol Qt. Expérience requise : acquisition de signal à faible latence, compensation Doppler, buffers lock-free, resynchronisation de trames FSM sous-milliseconde et normes de fiabilité logicielle spatiale NASA.",
+      en: "Looking for an Embedded Flight Software Engineer to design deterministic C and C++20 telemetry reception pipelines, radio communication protocols (Semtech SX1262 LoRa / RF 915 MHz), and Qt Ground Control Stations. Must have experience with low-latency signal acquisition, Doppler tracking, lock-free ring buffers, sub-millisecond FSM frame synchronization, and NASA space software reliability standards."
     }
   },
   hpc: {
@@ -2051,8 +2051,8 @@ const MATCHER_EXPERIENCES = [
     },
     date: "2025 – Present",
     desc: {
-      fr: "Chaîne de télémétrie C++20 temps réel (<20ms), resynchronisation FSM, buffer lock-free et station sol Qt pour fusée haute puissance.",
-      en: "Deterministic real-time C++20 telemetry pipeline (<20ms latency), FSM resynchronization, lock-free ring buffer, and Qt GCS for high-power rocketry."
+      fr: "Chaîne de télémétrie C++20 temps réel, resynchronisation FSM, buffer lock-free et station sol Qt pour fusée haute puissance.",
+      en: "Deterministic real-time C++20 telemetry pipeline, FSM resynchronization, lock-free ring buffer, and Qt GCS for high-power rocketry."
     },
     keywords: ["c++20", "lora", "sx1262", "telemetry", "nasa", "usli", "doppler", "lock-free", "qt", "fsw", "rf", "aerospace"]
   },
@@ -2102,7 +2102,6 @@ const MATCHER_SKILLS_CATALOG = [
   { name: "CUDA & GPGPU", cat: { fr: "Calcul Haute Performance", en: "High Performance Computing" }, triggers: ["cuda", "gpu", "gpgpu", "vram", "nsight", "parallel"] },
   { name: "C & POSIX", cat: { fr: "Bas Niveau", en: "Low-Level" }, triggers: ["c", "posix", "syscall", "unix"] },
   { name: "Semtech SX1262 LoRa", cat: { fr: "RF & Télémétrie", en: "RF & Telemetry" }, triggers: ["lora", "sx1262", "rf", "telemetry", "radio", "915"] },
-  { name: "NASA NPR-7150.2D", cat: { fr: "Normes Spatiales", en: "Aerospace Standards" }, triggers: ["nasa", "usli", "npr-7150.2d", "aerospace", "space"] },
   { name: "Lock-Free Ring Buffers", cat: { fr: "Temps Réel & IPC", en: "Real-Time & IPC" }, triggers: ["lock-free", "ring buffer", "zero-copy", "ipc", "low-latency"] },
   { name: "Linux Internals & ptrace(2)", cat: { fr: "Noyau & Binaire", en: "Kernel & Binary" }, triggers: ["linux", "kernel", "ptrace", "elf", "elf64", "strace"] },
   { name: "x86-64 Assembly", cat: { fr: "Architecture", en: "Architecture" }, triggers: ["assembly", "x86_64", "asm", "system v abi"] },
@@ -2126,8 +2125,8 @@ const MATCHER_DOMAINS = {
       en: "Direct alignment with NASA USLI flight software & C++20 telemetry"
     },
     desc: {
-      fr: "Luis dirige l'architecture de télémétrie vol de Long Beach Rocketry (NASA Student Launch) : bitstreams LoRa 915 MHz, synchronisation FSM, buffers lock-free (<20ms de latence) et station sol Qt.",
-      en: "Luis leads flight telemetry architecture for Long Beach Rocketry (NASA Student Launch): 915 MHz LoRa bitstreams, FSM synchronization, lock-free ring buffers (<20ms latency), and Qt Ground Control Station."
+      fr: "Luis dirige l'architecture de télémétrie vol de Long Beach Rocketry (NASA Student Launch) : bitstreams LoRa 915 MHz, synchronisation FSM, buffers lock-free et station sol Qt.",
+      en: "Luis leads flight telemetry architecture for Long Beach Rocketry (NASA Student Launch): 915 MHz LoRa bitstreams, FSM synchronization, lock-free ring buffers, and Qt Ground Control Station."
     },
     stackBonus: 98,
     domainBonus: 97,
@@ -2234,13 +2233,13 @@ const MATCHER_DOMAINS = {
 function getProjectWhy(p, raw, lang) {
   if (p.title.includes("LBR Telemetry")) {
     return lang === "fr"
-      ? "Répond directement aux besoins de télémétrie radio temps réel (<20ms) et de logiciel de vol avec LoRa SX1262, resynchronisation FSM et IPC zero-copy."
-      : "Directly fulfills real-time radio telemetry (<20ms) and flight software requirements with LoRa SX1262, FSM resync, and zero-copy IPC.";
+      ? "Répond directement aux besoins de télémétrie radio temps réel et de logiciel de vol avec LoRa SX1262, resynchronisation FSM et IPC zero-copy."
+      : "Directly fulfills real-time radio telemetry and flight software requirements with LoRa SX1262, FSM resync, and zero-copy IPC.";
   }
   if (p.title.includes("BLITZAR")) {
     return lang === "fr"
-      ? "Démontre une saturation de bande passante VRAM à 92% et un calcul gravitationnel N-Body/SPH massivement parallèle en CUDA pour 100M particules (NPR-7150.2D)."
-      : "Demonstrates 92% VRAM bandwidth saturation and massively parallel N-Body/SPH gravitational computing in CUDA for 100M particles (NPR-7150.2D).";
+      ? "Démontre une saturation de bande passante VRAM à 92% et un calcul gravitationnel N-Body/SPH massivement parallèle en CUDA pour 100M particules."
+      : "Demonstrates 92% VRAM bandwidth saturation and massively parallel N-Body/SPH gravitational computing in CUDA for 100M particles.";
   }
   if (p.title.includes("PyroCast")) {
     return lang === "fr"
