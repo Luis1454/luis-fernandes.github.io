@@ -997,8 +997,12 @@ void main(){
   // fondu seulement si chaque section cd tient dans l'écran ; sinon (mobile, fenêtre basse) elles défilent
   fit() {
     const fade = innerWidth > 900 && this.cds.every((s) => s.querySelector('.scroll > div').offsetHeight <= innerHeight + 4);
+    const changed = fade !== this.wrap.classList.contains('fade');
     this.wrap.classList.toggle('fade', fade);
     if (!fade) this.cds.forEach((s) => { s.classList.remove('on', 'was'); delete s.dataset.frozen; });
+    // le passage d'une mise en page à l'autre déplace les sections : on reste sur celle qu'on lisait
+    // (au chargement, sans cela, un lien direct arrivait sur la section d'avant)
+    if (changed && this.cur > 0) scrollTo({ top: this.top(this.cur), behavior: 'instant' });
   }
   // longueur de défilement attribuée à chaque section cd
   seg() { return (this.wrap.offsetHeight - innerHeight) / this.cds.length; }
