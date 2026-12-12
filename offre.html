@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester une offre, Luis Fernandes</title>
+<meta name="description" content="Déposez une offre d’emploi : la page montre ce que j’ai déjà fait parmi ce qu’elle demande. Le fichier reste dans votre navigateur.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#FFF6F1 radial-gradient(#2A1B4A1f 1.5px,transparent 1.6px) 0 0/30px 30px;color:#2A1B4A;font:16px/1.55 Figtree,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+header a.home{font:800 22px 'Bricolage Grotesque',sans-serif;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2px solid #2A1B4A;border-radius:12px;background:#FFF6F1;color:#2A1B4A;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn.full{background:#2A1B4A;color:#FFF6F1}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+h1{font:600 clamp(30px,5vw,48px)/1.15 'IBM Plex Mono',monospace;margin:48px 0 10px}
+h1 b{color:#D63A1C}
+h2{font:800 28px 'Bricolage Grotesque',sans-serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Figtree,sans-serif;margin:0 0 4px}
+.lead{max-width:640px;font-size:19px;margin:0 0 26px}
+#drop{display:block;border:3px dashed #2A1B4A66;border-radius:22px;background:#fff;padding:38px 24px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+#drop strong{display:block;font:800 24px 'Bricolage Grotesque',sans-serif;margin-bottom:6px}
+#drop:hover,#drop:focus-within,body.over #drop{border-color:#D63A1C;background:#FFF0E8}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#files{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#files li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #2A1B4A;border-radius:10px;padding:4px 6px 4px 12px;font:600 14px 'IBM Plex Mono',monospace}
+#files li.bad{border-color:#D63A1C;color:#A82A12}
+#files button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:130px;padding:14px;border:2px solid #2A1B4A66;border-radius:14px;background:#fff;color:inherit;font:16px/1.5 Figtree,sans-serif;resize:vertical}
+label.t{display:block;margin-top:22px;font-weight:700}
+:focus-visible{outline:3px solid #FF9A3D;outline-offset:3px}
+#result:empty{display:none}
+.verdict{font:700 24px/1.4 'Bricolage Grotesque',sans-serif;margin:40px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td{padding:12px 14px;border-bottom:1px solid #2A1B4A1f;vertical-align:top}
+td:first-child{font-weight:700;width:30%}
+article{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px}
+article p{margin:4px 0}
+.muted{color:#5B4C77;font-size:14px}
+@media (max-width:620px){td{display:block;width:auto!important}td:first-child{border-bottom:0;padding-bottom:0}}
+</style>
+<script src="assets/refonte/projects-data.js" defer></script>
+<script src="assets/refonte/offre.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<a class="home" href="index.html">Luis Fernandes</a>
+<div class="row"><button type="button" class="btn" id="lang">English</button><a class="btn" href="projets.html" data-t="all">Tous les projets</a><a class="btn" id="cv" href="assets/cv_fr.pdf" data-t="cv">CV</a></div>
+</header>
+<h1><b>$</b> <span data-t="h1">tester une offre</span></h1>
+<p class="lead" data-t="lead"></p>
+<noscript><p>Cette page a besoin de JavaScript. <a href="mailto:luis.fernandes.contact@gmail.com">Écrivez-moi</a> avec votre offre.</p></noscript>
+<label id="drop"><strong data-t="drop"></strong><span data-t="formats"></span><input type="file" id="pick" multiple accept=".pdf,.docx,.odt,.txt,.md,.html,.htm"></label>
+<ul id="files" aria-live="polite"></ul>
+<label class="t" for="text" data-t="paste"></label>
+<textarea id="text"></textarea>
+<div id="result" aria-live="polite"></div>
+</main>
+</body>
+</html>
