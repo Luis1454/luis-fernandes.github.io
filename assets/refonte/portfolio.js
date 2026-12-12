@@ -597,12 +597,57 @@ void main(){
 
   // raccords : en haut, la couleur de la section précédente se fond dans celle-ci ; en bas, l'animation s'éteint sur le fond uni
   // zones calmes : sous les titres et les textes, le fond perd son relief (il ne disparaît pas)
+  // nuage de l'accueil : les mots sont placés par l'embedding (embedding.js), tournent lentement, vont et viennent ;
+  // au survol, un mot s'allume avec ses plus proches voisins
+  cloud(ctx, w, h, m, t) {
+    const n = w < 700 ? 30 : EMB.length, lang = this.state.lang === 'fr' ? 0 : 1, still = this.still();
+    const a = .6 + t * .0016 + (m.x > -999 ? (m.x / w - .5) * .5 : 0), ca = Math.cos(a), sa = Math.sin(a);
+    const wa = this._wa || (this._wa = new Float32Array(EMB.length));
+    let hover = -1, best = 60;
+    const pts = EMB.slice(0, n).map((e, i) => {
+      const x = e[2] * ca + e[4] * sa, z = e[4] * ca - e[2] * sa, s = 2 / (2 + z * .7);
+      const p = { i, s, x: w / 2 + x * w * .53 * s, y: h / 2 + e[3] * h * .47 * s, word: e[lang], nb: e[5] };
+      const d = Math.hypot(p.x - m.x, p.y - m.y);
+      if (wa[i] > .15 && d < best) { best = d; hover = i; }
+      return p;
+    });
+    const lit = hover < 0 ? [] : [hover, ...EMB[hover][5]], boxes = [];
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // les plus proches d'abord : un mot qui en recouvrirait un autre s'efface au lieu de s'y superposer
+    for (const p of [...pts].sort((u, v) => lit.includes(v.i) - lit.includes(u.i) || v.s - u.s)) {
+      const cycle = 1000 + (p.i * 137) % 600, u = ((t + p.i * 7919) % cycle) / cycle;
+      let goal = lit.includes(p.i) ? 1 : u < .7 ? Math.min(1, 2.2 * Math.sin(Math.PI * u / .7)) : 0;
+      p.size = Math.round(Math.max(11, Math.min(26, 15 * p.s * p.s)));
+      p.font = `600 ${p.size}px 'IBM Plex Mono', monospace`; ctx.font = p.font;
+      const bw = ctx.measureText(p.word).width / 2 + 10, bh = p.size / 2 + 5;
+      if (goal && boxes.some(([x, y, ww, hh]) => Math.abs(x - p.x) < ww + bw && Math.abs(y - p.y) < hh + bh)) goal = 0;
+      else if (goal) boxes.push([p.x, p.y, bw, bh]);
+      wa[p.i] = still ? goal : wa[p.i] + (goal - wa[p.i]) * .09;
+    }
+    ctx.lineWidth = 1;
+    for (const p of pts) for (const j of p.nb.slice(0, 2)) {
+      const q = pts[j], k = q ? Math.min(wa[p.i], wa[j]) : 0;
+      if (k < .05) continue;
+      const on = p.i === hover || j === hover;
+      ctx.strokeStyle = on ? '#D63A1C' : '#2A1B4A'; ctx.globalAlpha = k * (on ? .6 : .1);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    }
+    for (const p of pts) {
+      if (wa[p.i] < .03) continue;
+      const on = lit.includes(p.i);
+      ctx.font = p.font; ctx.fillStyle = on ? '#D63A1C' : '#2A1B4A';
+      ctx.globalAlpha = wa[p.i] * (on ? .95 : Math.max(.18, Math.min(.54, .34 + (p.s - 1) * .7)));
+      ctx.fillText(p.word, p.x, p.y);
+    }
+    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
+  }
+
   calm(kind, el, ctx, w, h, r) {
     const k = { grid: .9, grid3: .9, grid2: .9, cfd: .78, net: .8, pcb: .9, matrix: .88, nbody: .5, terrain: .8 }[kind];
     if (!k) return;
     const bg = { grid: '255,246,241', grid3: '255,246,241', grid2: '255,246,241', cfd: '10,15,28', net: '241,236,255', pcb: '8,20,26', matrix: '26,20,16', nbody: '7,10,22', terrain: '255,237,224' }[kind];
     const sec = el.parentElement, boxes = [];
-    for (const e of sec.querySelectorAll('h1, h1 + p, [data-cv] > div, h2, h2 + p, [data-hold]')) {
+    for (const e of sec.querySelectorAll('header > *, h1, h1 + p, [data-cv] > div, h2, h2 + p, [data-hold]')) {
       let b = e.getBoundingClientRect(); if (/^(H2|P)$/.test(e.tagName)) { const rg = document.createRange(); rg.selectNodeContents(e); b = rg.getBoundingClientRect(); } if (!b.width) continue;
       boxes.push([b.left - r.left, b.top - r.top, b.width, b.height].map((v) => Math.round(v / 32) * 32));   // pas de 32 px : le masque ne se recalcule pas à chaque lettre tapée
     }
@@ -631,6 +676,7 @@ void main(){
         ctx.globalAlpha = near > .05 ? .3 + near * .5 : .09 + (wave + 1) * .045;
         ctx.beginPath(); ctx.arc(px, py, 1.6 + near * 3.6, 0, 6.29); ctx.fill();
       }
+      if (kind === 'grid') this.cloud(ctx, w, h, m, t);
     } else if (kind === 'cfd') {
       this.flow(ctx, w, h, m, view);
       // l'écoulement s'efface avant le moteur : le moteur n'est jamais traversé
