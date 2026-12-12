@@ -1,911 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05070a">
-  <meta name="description" content="Luis Fernandes — Embedded &amp; Systems Software Engineer. C, C++20, Linux internals, RF telemetry, FPGA, GPU acceleration and applied AI.">
-  <title>Luis Fernandes — Embedded &amp; Systems Software Engineer</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Fernandes, systèmes, calcul et embarqué</title>
+<meta name="description" content="Luis Fernandes, ingénieur logiciel systèmes : C, C++, Linux, embarqué, calcul et simulation. Cherche un stage de fin d’études ou un premier poste.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luis Fernandes, systèmes, calcul et embarqué">
+<meta property="og:description" content="Luis Fernandes, ingénieur logiciel systèmes : C, C++, Linux, embarqué, calcul et simulation. Cherche un stage de fin d’études ou un premier poste.">
+<meta property="og:image" content="https://luisfernandes.tech/assets/luis-fernandes.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #FF9A3D;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-weight:600;text-decoration:none;box-sizing:border-box}
+.th{background-image:url(assets/refonte/thumbs.jpg);background-size:600% 600%}
+.bar{height:100%;width:0}
+.thumb:hover .th{filter:brightness(1.18)}
+.word{min-height:1.1em}@media (max-width:760px){.word{min-height:2.2em}}
+nav{display:flex}@media (max-width:760px){nav{display:none!important}.portrait{flex:0 0 132px!important;width:132px!important}}
+@keyframes blink{50%{opacity:0}}
+.cur{display:inline-block;width:.55ch;height:1em;margin-left:3px;vertical-align:-.12em;background:currentColor;animation:blink 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}html{scroll-behavior:auto}}
+</style>
+<script src="assets/refonte/runtime.js" defer></script>
+<script src="assets/refonte/portfolio.js" defer></script>
 </head>
 <body>
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Haute Atmosphère Terrestre & Numerical Simulation Canvas -->
-  <canvas id="cosmic-web-canvas" aria-hidden="true"></canvas>
-  <div class="cosmic-vignette" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="Luis Fernandes — back to top">
-        <div class="wordmark-avatar-wrap">
-          <img src="assets/luis-fernandes.jpg" alt="Luis Fernandes" class="wordmark-avatar" width="34" height="34">
-          <span class="wordmark-dot" aria-hidden="true"></span>
-        </div>
-        <div class="wordmark-text">
-          <span class="wordmark-name">Luis Fernandes</span>
-          <span class="wordmark-sub" data-i18n="header.subtitle">Embedded &amp; Systems</span>
-        </div>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="#work" data-i18n="nav.work">Work</a>
-        <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#skills" data-i18n="nav.skills">Skills</a>
-        <a href="#archive" data-i18n="nav.archive">Archive</a>
-        <a href="#matcher" data-i18n="nav.matcher">Matcher</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Langue / Language">
-          <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
-          <span class="lang-divider" aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-        </div>
-        <a class="btn btn-outline btn-sm" href="#matcher" data-i18n="nav.match_btn">
-          Tester une offre
-        </a>
-        <a class="btn btn-primary btn-sm" href="assets/resume_systems.pdf" target="_blank" rel="noreferrer" data-i18n="nav.resume_btn">Resume ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- Hero -->
-    <section id="top" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
-        <h1 id="hero-title" class="hero-title" data-i18n="hero.title">
-          <span class="gradient-text">Embedded Software Engineer.</span><br>
-          <em>HPC &amp; AI Research.</em>
-        </h1>
-
-        <p class="hero-lead" data-i18n="hero.lead">
-          I build deterministic C &amp; C++20 flight telemetry for NASA USLI rocketry, GPU-accelerated HPC simulations in CUDA (100M particles), low-power edge verification, and physics-informed AI systems.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work" data-i18n="hero.btn_work">View selected work <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-outline" href="#matcher" data-i18n="hero.btn_match">Tester une offre (Fit &amp; Projets)</a>
-          <a class="btn btn-outline" href="assets/resume_systems.pdf" target="_blank" rel="noreferrer" data-i18n="hero.btn_resume">Download resume <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <ul class="hero-links" aria-label="Profiles">
-          <li><a href="https://github.com/Luis1454" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/luisfernandes-eng" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a href="https://www.youtube.com/@_LuisFernandes_/" target="_blank" rel="noreferrer">YouTube</a></li>
-          <li><a href="mailto:luis.fernandes.contact@gmail.com">luis.fernandes.contact@gmail.com</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 01 / Work -->
-    <section id="work" class="section" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <div class="section-eyebrow" data-i18n="sec01.eyebrow"><span>01</span> Selected work</div>
-            <h2 id="work-title" class="section-title" data-i18n="sec01.title">Featured projects</h2>
-          </div>
-          <p class="section-desc" data-i18n="sec01.desc">Five flagship builds across flight telemetry, astrophysical HPC, distributed compute and Linux internals.</p>
-        </div>
-
-        <div class="deck-container reveal" id="featured-deck" aria-roledescription="carousel" aria-label="Featured projects">
-          <div class="deck-header-strip">
-            <div class="deck-pills-list" role="tablist" aria-label="Choose a project">
-              <button class="deck-pill active" type="button" role="tab" data-deck-index="0" aria-selected="true" aria-controls="card-telemetry">
-                <span class="deck-pill-num">01</span><span class="deck-pill-name">LBR Telemetry</span>
-                <span class="deck-pill-timer" aria-hidden="true"><span class="deck-pill-fill"></span></span>
-              </button>
-              <button class="deck-pill" type="button" role="tab" data-deck-index="1" aria-selected="false" aria-controls="card-blitzar">
-                <span class="deck-pill-num">02</span><span class="deck-pill-name">BLITZAR (CUDA)</span>
-                <span class="deck-pill-timer" aria-hidden="true"><span class="deck-pill-fill"></span></span>
-              </button>
-              <button class="deck-pill" type="button" role="tab" data-deck-index="2" aria-selected="false" aria-controls="card-pyrocast">
-                <span class="deck-pill-num">03</span><span class="deck-pill-name">PyroCast (AI)</span>
-                <span class="deck-pill-timer" aria-hidden="true"><span class="deck-pill-fill"></span></span>
-              </button>
-              <button class="deck-pill" type="button" role="tab" data-deck-index="3" aria-selected="false" aria-controls="card-silicium">
-                <span class="deck-pill-num">04</span><span class="deck-pill-name">Silicium Network</span>
-                <span class="deck-pill-timer" aria-hidden="true"><span class="deck-pill-fill"></span></span>
-              </button>
-              <button class="deck-pill" type="button" role="tab" data-deck-index="4" aria-selected="false" aria-controls="card-raytracer">
-                <span class="deck-pill-num">05</span><span class="deck-pill-name">Relativistic Raytracer</span>
-                <span class="deck-pill-timer" aria-hidden="true"><span class="deck-pill-fill"></span></span>
-              </button>
-            </div>
-
-            <div class="deck-action-buttons">
-              <span class="deck-status-counter" id="deck-counter" aria-live="polite">1 / 5</span>
-              <button class="deck-btn-nav" id="deck-btn-prev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span></button>
-              <button class="deck-btn-nav" id="deck-btn-toggle" type="button" aria-label="Pause auto-advance"><span class="play-icon" aria-hidden="true">❚❚</span></button>
-              <button class="deck-btn-nav" id="deck-btn-next" type="button" aria-label="Next project"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-
-          <div class="deck-stage is-stacked" id="deck-stage">
-            <!-- Featured 1: LBR Telemetry Receiver (NASA USLI) -->
-            <article class="product-card" id="card-telemetry" data-deck-index="0" data-deck-rank="0">
-              <canvas id="rf-waveform-canvas" class="tile-bg-canvas" aria-hidden="true"></canvas>
-              <div class="product-content">
-                <div class="product-meta-header">
-                  <span class="product-domain-tag">Aerospace &amp; Flight Telemetry // NASA Student Launch (USLI) · Long Beach Rocketry</span>
-                </div>
-                <h3 class="product-heading">LBR Telemetry &amp; Ground Control</h3>
-                <p class="product-punchline">
-                  Ground-station telemetry reception pipeline engineered for high-power NASA Student Launch rocketry. Reconstructs noisy 915 MHz Semtech SX1262 LoRa bitstreams with sub-millisecond FSM frame synchronization, Doppler compensation, and zero-copy IPC into a Qt Ground Control Station.
-                </p>
-
-                <div class="product-spec-grid" aria-label="Technical Specifications">
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">RF Link</span>
-                    <span class="spec-tile-val">Semtech SX1262 LoRa (915 MHz)</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Stream Buffer</span>
-                    <span class="spec-tile-val">Lock-Free Zero-Copy IPC Ring</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Target System</span>
-                    <span class="spec-tile-val">Flight Software (FSW) &amp; Qt GCS</span>
-                  </div>
-                </div>
-
-                <div class="product-footer-row">
-                  <div class="product-stack-chips">
-                    <span class="product-chip">C++20</span>
-                    <span class="product-chip">NASA USLI</span>
-                    <span class="product-chip">LoRa / SX1262</span>
-                    <span class="product-chip">Doppler Comp</span>
-                    <span class="product-chip">Qt GCS</span>
-                    <span class="product-chip">Lock-Free Ring</span>
-                  </div>
-                  <div class="product-cta-row">
-                    <button class="btn btn-outline btn-sm product-preview-btn" data-project-id="lbr-telemetry" type="button">Showcase ⚡</button>
-                    <a class="btn btn-outline btn-sm" href="https://www.longbeachrocketry.com/" target="_blank" rel="noreferrer">Club Context ↗</a>
-                    <a class="btn btn-outline btn-sm" href="https://github.com/Luis1454/LBR-26-Ground-Software" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Featured 2: BLITZAR Astrophysical HPC Simulation -->
-            <article class="product-card" id="card-blitzar" data-deck-index="1" data-deck-rank="1">
-              <canvas id="spacetime-mesh-canvas" class="tile-bg-canvas" aria-hidden="true"></canvas>
-              <div class="product-content">
-                <div class="product-meta-header">
-                  <span class="product-domain-tag">Astrophysical HPC &amp; Numerical Simulation // Open-Source Research</span>
-                </div>
-                <h3 class="product-heading">BLITZAR: Astrophysical HPC Simulation</h3>
-                <p class="product-punchline">
-                  Massively parallel N-Body and Smoothed-Particle Hydrodynamics (SPH) engine in CUDA with Octree spatial acceleration for 100M particles. Optimized via Structure-of-Arrays (SoA) and memory coalescing to achieve 92% of RTX 4070 VRAM bandwidth.
-                </p>
-
-                <div class="product-spec-grid" aria-label="Technical Specifications">
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Particle Scale</span>
-                    <span class="spec-tile-val">100,000,000 Particles (Octree)</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Memory Saturation</span>
-                    <span class="spec-tile-val">92% VRAM Bandwidth (RTX 4070)</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Numerical Solvers</span>
-                    <span class="spec-tile-val">Leapfrog &amp; Runge-Kutta (RK4)</span>
-                  </div>
-                </div>
-
-                <div class="product-footer-row">
-                  <div class="product-stack-chips">
-                    <span class="product-chip">CUDA</span>
-                    <span class="product-chip">C++20</span>
-                    <span class="product-chip">N-Body / SPH</span>
-                    <span class="product-chip">Octree</span>
-                    <span class="product-chip">Leapfrog / RK4</span>
-                    <span class="product-chip">HPC</span>
-                  </div>
-                  <div class="product-cta-row">
-                    <button class="btn btn-outline btn-sm product-preview-btn" data-project-id="blitzar" type="button">Showcase ⚡</button>
-                    <a class="btn btn-outline btn-sm" href="https://youtu.be/j9Kk4c3_0WE" target="_blank" rel="noreferrer">Simulation Demo ↗</a>
-                    <a class="btn btn-outline btn-sm" href="https://github.com/Luis1454/BLITZAR" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Featured 3: PyroCast AI Wildfire Prediction -->
-            <article class="product-card" id="card-pyrocast" data-deck-index="2" data-deck-rank="2">
-              <canvas id="pyrocast-mesh-canvas" class="tile-bg-canvas" aria-hidden="true"></canvas>
-              <div class="product-content">
-                <div class="product-meta-header">
-                  <span class="product-domain-tag">Applied AI &amp; Computational Physics // Open-Source Research</span>
-                </div>
-                <h3 class="product-heading">PyroCast: AI Wildfire Spread Prediction</h3>
-                <p class="product-punchline">
-                  AI-driven wildfire behavior prediction and tactical mission simulation. Combines wildfire combustion physics, weather forcing, terrain-aware meshes, and Monte Carlo inference with 2D/3D thermodynamic CFD flow visualization for field-mission operations.
-                </p>
-
-                <div class="product-spec-grid" aria-label="Technical Specifications">
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Inference Core</span>
-                    <span class="spec-tile-val">Monte Carlo &amp; Neural Inference</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Physics Coupled</span>
-                    <span class="spec-tile-val">Terrain CFD &amp; Thermodynamics</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Spatial Meshes</span>
-                    <span class="spec-tile-val">Real-time 2D / 3D Geospatial Grids</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Operational Output</span>
-                    <span class="spec-tile-val">Tactical Fire-Risk &amp; Mission Maps</span>
-                  </div>
-                </div>
-
-                <div class="product-footer-row">
-                  <div class="product-stack-chips">
-                    <span class="product-chip">Python</span>
-                    <span class="product-chip">Applied AI</span>
-                    <span class="product-chip">Monte Carlo</span>
-                    <span class="product-chip">CFD Simulation</span>
-                    <span class="product-chip">Wildfire Physics</span>
-                    <span class="product-chip">GIS / 3D</span>
-                  </div>
-                  <div class="product-cta-row">
-                    <button class="btn btn-outline btn-sm product-preview-btn" data-project-id="pyrocast" type="button">Showcase ⚡</button>
-                    <a class="btn btn-outline btn-sm" href="https://github.com/Luis1454/pyrocast" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Featured 4: Silicium Network -->
-            <article class="product-card" id="card-silicium" data-deck-index="3" data-deck-rank="3">
-              <canvas id="silicium-grid-canvas" class="tile-bg-canvas" aria-hidden="true"></canvas>
-              <div class="product-content">
-                <div class="product-meta-header">
-                  <span class="product-domain-tag">Distributed Systems &amp; Edge Verification // Capstone Project (Founder &amp; Team Lead)</span>
-                </div>
-                <h3 class="product-heading">Silicium Network: Decentralized Compute Grid</h3>
-                <p class="product-punchline">
-                  Decentralized high-throughput compute grid harnessing low-power IoT devices via Solana (Rust/Anchor). Employs recursive delegation protocols with &lt;128 KB memory footprints for autonomous edge verification and a custom dockerized C++ ELF partitioner cutting task overhead by 30%.
-                </p>
-
-                <div class="product-spec-grid" aria-label="Technical Specifications">
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Memory Footprint</span>
-                    <span class="spec-tile-val">&lt; 128 KB Recursive Delegation</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Binary Partitioner</span>
-                    <span class="spec-tile-val">Dockerized C++ ELF (x86-64 / AArch)</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Latency Overhead</span>
-                    <span class="spec-tile-val">-30% Task Dispatch Latency</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Consensus Engine</span>
-                    <span class="spec-tile-val">Solana / Rust / Anchor Protocol</span>
-                  </div>
-                </div>
-
-                <div class="product-footer-row">
-                  <div class="product-stack-chips">
-                    <span class="product-chip">Rust</span>
-                    <span class="product-chip">Anchor</span>
-                    <span class="product-chip">Solana</span>
-                    <span class="product-chip">C++20</span>
-                    <span class="product-chip">ELF Partitioner</span>
-                    <span class="product-chip">Edge Computing</span>
-                    <span class="product-chip">Docker</span>
-                  </div>
-                  <div class="product-cta-row">
-                    <button class="btn btn-outline btn-sm product-preview-btn" data-project-id="silicium-eip" type="button">Showcase ⚡</button>
-                    <a class="btn btn-outline btn-sm" href="https://github.com/Luis1454/epitech-portfolio/tree/main/projects/distributed-systems/silicium-eip" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Featured 5: Relativistic Raytracer -->
-            <article class="product-card" id="card-raytracer" data-deck-index="4" data-deck-rank="4">
-              <canvas id="geodesic-ray-canvas" class="tile-bg-canvas" aria-hidden="true"></canvas>
-              <div class="product-content">
-                <div class="product-meta-header">
-                  <span class="product-domain-tag">Computational Physics &amp; Optics // Parallel Computing</span>
-                </div>
-                <h3 class="product-heading">Relativistic Raytracer (Schwarzschild &amp; Kerr Metrics)</h3>
-                <p class="product-punchline">
-                  Curved-spacetime optical raytracer numerically integrating null geodesic differential equations under General Relativity. Solves photon deflection, gravitational lensing, accretion shadows, and Doppler redshift around spinning Kerr black holes using CUDA four-vector matrices; achieves 140+ frames/hour in 8K export.
-                </p>
-
-                <div class="product-spec-grid" aria-label="Technical Specifications">
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Metric Space</span>
-                    <span class="spec-tile-val">Schwarzschild &amp; Kerr Metrics</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Numerical Solver</span>
-                    <span class="spec-tile-val">Runge-Kutta 4th Order (RK4)</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Rendering Speed</span>
-                    <span class="spec-tile-val">140+ Frames/Hour @ 8K UHD</span>
-                  </div>
-                  <div class="spec-tile">
-                    <span class="spec-tile-label">Compute Engine</span>
-                    <span class="spec-tile-val">CUDA 4-Vector Matrix Kernels</span>
-                  </div>
-                </div>
-
-                <div class="product-footer-row">
-                  <div class="product-stack-chips">
-                    <span class="product-chip">Modern C++</span>
-                    <span class="product-chip">CUDA</span>
-                    <span class="product-chip">General Relativity</span>
-                    <span class="product-chip">Null Geodesics</span>
-                    <span class="product-chip">Kerr Metric</span>
-                    <span class="product-chip">RK4</span>
-                    <span class="product-chip">Optics</span>
-                  </div>
-                  <div class="product-cta-row">
-                    <button class="btn btn-outline btn-sm product-preview-btn" data-project-id="relativistic-raytracer" type="button">Showcase ⚡</button>
-                    <a class="btn btn-outline btn-sm" href="https://youtu.be/TMcS_57sPfY" target="_blank" rel="noreferrer">Render Demo (8K) ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 / Experience -->
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <div class="section-eyebrow" data-i18n="sec02.eyebrow"><span>02</span> Trajectory</div>
-            <h2 id="experience-title" class="section-title" data-i18n="sec02.title">Experience &amp; Education</h2>
-          </div>
-          <p class="section-desc" data-i18n="sec02.desc">Engineering trajectory across aerospace telemetry, systems R&amp;D, and computer engineering education.</p>
-        </div>
-
-        <div class="timeline-container reveal">
-          <div class="timeline-track" aria-hidden="true"></div>
-
-          <div class="timeline-items">
-            <!-- 01: Long Beach Rocketry (NASA USLI) -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot timeline-dot--active" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">2025 – Present</span>
-                  <span class="timeline-badge timeline-badge--aerospace">Aerospace · NASA USLI</span>
-                  <span class="timeline-location">Long Beach, CA</span>
-                </div>
-                <h3 class="timeline-role">Lead Telemetry &amp; Ground Control Software</h3>
-                <h4 class="timeline-org">Long Beach Rocketry · NASA Student Launch</h4>
-                <p class="timeline-desc">
-                  Architected low-latency C++/LoRa telemetry pipeline with Doppler tracking and Qt Ground Control Station. Reconstructs noisy 915 MHz Semtech SX1262 bitstreams with sub-millisecond FSM frame synchronization and lock-free ring buffer.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">C++20</span>
-                  <span class="timeline-tag">LoRa / SX1262</span>
-                  <span class="timeline-tag">Doppler Tracking</span>
-                  <span class="timeline-tag">Qt GCS</span>
-                  <span class="timeline-tag">Lock-Free IPC</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 02: CSULB Study Abroad -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">Aug 2025 – May 2026</span>
-                  <span class="timeline-badge timeline-badge--academic">Academic Exchange</span>
-                  <span class="timeline-location">Long Beach, CA</span>
-                </div>
-                <h3 class="timeline-role">Electrical &amp; Computer Engineering</h3>
-                <h4 class="timeline-org">California State University, Long Beach</h4>
-                <p class="timeline-desc">
-                  Advanced coursework in System-on-Chip (SoC) Design, Computer Logic Systems, Digital Signal Processing (DSP), and Machine Learning &amp; Data Analysis.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">SoC Design</span>
-                  <span class="timeline-tag">Computer Logic</span>
-                  <span class="timeline-tag">DSP</span>
-                  <span class="timeline-tag">Machine Learning</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 03: X'PROCHEM -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">Apr – Aug 2025</span>
-                  <span class="timeline-badge timeline-badge--industry">Industry R&amp;D</span>
-                  <span class="timeline-location">Lille, FR</span>
-                </div>
-                <h3 class="timeline-role">Software &amp; Systems Engineering Intern</h3>
-                <h4 class="timeline-org">X'PROCHEM (R&amp;D Pharma)</h4>
-                <p class="timeline-desc">
-                  Automated peptide synthesis (LIMS). Reduced PostgreSQL search query latency by 40% with atom-based indexing. Built a 0.0001 Da mass spectrometry anomaly detection engine reducing false positives by 28%.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">C</span>
-                  <span class="timeline-tag">Python</span>
-                  <span class="timeline-tag">PostgreSQL Indexing</span>
-                  <span class="timeline-tag">Mass Spectrometry</span>
-                  <span class="timeline-tag">LIMS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 04: Monstock -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">Oct 2023 – Feb 2025</span>
-                  <span class="timeline-badge timeline-badge--industry">Industry</span>
-                  <span class="timeline-location">Reims, FR</span>
-                </div>
-                <h3 class="timeline-role">QA Tester &amp; Android Automation Developer</h3>
-                <h4 class="timeline-org">Monstock (Supply Chain)</h4>
-                <p class="timeline-desc">
-                  Documented 100+ critical bugs (-38% release-blocking defects) and architected a Java/Appium regression test pipeline cutting end-to-end test execution cycles by 55%.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">Java</span>
-                  <span class="timeline-tag">Appium</span>
-                  <span class="timeline-tag">Android</span>
-                  <span class="timeline-tag">CI/CD Automation</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 05: Indium Solutions -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">Jul – Oct 2023</span>
-                  <span class="timeline-badge timeline-badge--industry">Industry</span>
-                  <span class="timeline-location">Maraussan, FR</span>
-                </div>
-                <h3 class="timeline-role">Enterprise App Developer Intern</h3>
-                <h4 class="timeline-org">Indium Solutions (Groupe Cold)</h4>
-                <p class="timeline-desc">
-                  Custom ERP architecture and high-volume stock-import ETL pipeline processing tens of thousands of records per batch with fuzzy deduplication.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">ETL Architecture</span>
-                  <span class="timeline-tag">Fuzzy Deduplication</span>
-                  <span class="timeline-tag">PostgreSQL</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 06: Epitech -->
-            <div class="timeline-item">
-              <div class="timeline-dot-wrap">
-                <span class="timeline-dot" aria-hidden="true"></span>
-              </div>
-              <div class="timeline-card">
-                <div class="timeline-meta-row">
-                  <span class="timeline-date-badge">2021 – Expected Jun 2027</span>
-                  <span class="timeline-badge timeline-badge--academic">Master's Degree</span>
-                  <span class="timeline-location">Paris, FR</span>
-                </div>
-                <h3 class="timeline-role">Master’s Degree in Systems &amp; Software Engineering</h3>
-                <h4 class="timeline-org">Epitech — Tek5 Systems Engineering</h4>
-                <p class="timeline-desc">
-                  Low-level C / pure x86-64 assembly reimplementation of libc, Linux binary analysis tools (strace, nm, objdump) via ptrace/ELF64, CUDA GPGPU, signals &amp; Unix IPC.
-                </p>
-                <div class="timeline-tags">
-                  <span class="timeline-tag">C</span>
-                  <span class="timeline-tag">x86-64 Assembly</span>
-                  <span class="timeline-tag">Linux Internals (ptrace/ELF)</span>
-                  <span class="timeline-tag">CUDA</span>
-                  <span class="timeline-tag">POSIX IPC</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / Skills -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <div class="section-eyebrow" data-i18n="sec03.eyebrow"><span>03</span> Toolbox</div>
-            <h2 id="skills-title" class="section-title" data-i18n="sec03.title">Skills &amp; technical stack</h2>
-          </div>
-          <p class="section-desc" data-i18n="sec03.desc">Grounded in first principles: hardware boundaries, deterministic execution, measurable results.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card reveal delay-1">
-            <span class="skill-tag">HW</span>
-            <h3 class="skill-title">Embedded &amp; digital logic</h3>
-            <ul class="skill-list">
-              <li>FPGA (VHDL / Verilog) · Vivado</li>
-              <li>SoC Design &amp; DSP fundamentals</li>
-              <li>Bare-metal C on ARM Cortex-M / ESP32</li>
-              <li>UART · SPI · I²C · CAN · Semtech LoRa</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal delay-2">
-            <span class="skill-tag">SYS</span>
-            <h3 class="skill-title">Systems &amp; HPC</h3>
-            <ul class="skill-list">
-              <li>Linux / Unix internals (10+ years)</li>
-              <li>C · C++20 · x86-64 Assembly</li>
-              <li>CUDA &amp; OpenCL GPGPU acceleration</li>
-              <li>ptrace(2) · ELF64 ABI · POSIX threads &amp; IPC</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal delay-1">
-            <span class="skill-tag">TEL</span>
-            <h3 class="skill-title">Flight telemetry &amp; networking</h3>
-            <ul class="skill-list">
-              <li>NASA USLI Flight Software (FSW)</li>
-              <li>Doppler compensation &amp; SX1262 LoRa</li>
-              <li>Lock-free zero-copy ring buffers</li>
-              <li>CRC-32 hardware validation &amp; Qt GCS</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal delay-2">
-            <span class="skill-tag">SIM</span>
-            <h3 class="skill-title">Numerical &amp; physics simulation</h3>
-            <ul class="skill-list">
-              <li>100M-particle N-Body / SPH in CUDA</li>
-              <li>Leapfrog &amp; Runge-Kutta (RK4) integrators</li>
-              <li>General Relativity geodesics (Kerr/Schwarzschild)</li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="skills-langs reveal">
-          <span class="spec-kicker">Languages &amp; Tooling</span>
-          <span>C</span><span>C++20</span><span>CUDA</span><span>Rust</span><span>x86-64 ASM</span><span>VHDL</span><span>Python</span><span>Java</span><span>Bash</span><span>Docker</span><span>Vivado</span><span>GDB / Perf / Nsight</span>
-        </p>
-      </div>
-    </section>
-
-    <!-- 04 / Archive (Engineering Index) -->
-    <section id="archive" class="section" aria-labelledby="archive-title">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <div class="section-eyebrow" data-i18n="sec04.eyebrow"><span>04</span> Catalog</div>
-            <h2 id="archive-title" class="section-title" data-i18n="sec04.title">Engineering Project Index</h2>
-          </div>
-          <div class="archive-header-side">
-            <p class="section-desc" data-i18n="sec04.desc">Curated archive of low-level systems, flight telemetry, numerical simulations, and AI architectures.</p>
-            <a class="btn btn-outline btn-sm" href="https://github.com/Luis1454/epitech-portfolio" target="_blank" rel="noreferrer" data-i18n="sec04.repo_btn">
-              Epitech Monorepo (50 builds) ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Minimalist Filter Bar -->
-        <div class="index-toolbar">
-          <div class="index-filter-tabs" role="tablist" aria-label="Filter by domain">
-            <button class="index-tab active" type="button" role="tab" data-category="All" aria-selected="true" data-i18n="sec04.tab_all">All (53)</button>
-            <button class="index-tab" type="button" role="tab" data-category="Systems &amp; Kernel" aria-selected="false" data-i18n="sec04.tab_systems">Systems &amp; Kernel</button>
-            <button class="index-tab" type="button" role="tab" data-category="Aerospace &amp; HPC" aria-selected="false" data-i18n="sec04.tab_aero">Aerospace &amp; HPC</button>
-            <button class="index-tab" type="button" role="tab" data-category="Algorithms &amp; AI" aria-selected="false" data-i18n="sec04.tab_ai">Algorithms &amp; AI</button>
-            <button class="index-tab" type="button" role="tab" data-category="Network &amp; Concurrency" aria-selected="false" data-i18n="sec04.tab_net">Concurrency &amp; Net</button>
-            <button class="index-tab" type="button" role="tab" data-category="Scientific Computing" aria-selected="false" data-i18n="sec04.tab_math">Scientific &amp; Math</button>
-          </div>
-
-          <div class="index-search-wrap">
-            <span class="index-search-icon" aria-hidden="true">⌕</span>
-            <input id="archive-search-input" class="index-search-input" type="search" placeholder="Filter by tech or keyword..." aria-label="Filter implementations" autocomplete="off" data-i18n-attr="placeholder:sec04.search_placeholder">
-          </div>
-        </div>
-
-        <!-- Scannable Engineering Table -->
-        <div class="index-table-wrapper">
-          <div class="index-table-head" aria-hidden="true">
-            <span class="col-head col-project" data-i18n="sec04.th_project">Project &amp; Context</span>
-            <span class="col-head col-domain" data-i18n="sec04.th_domain">Domain</span>
-            <span class="col-head col-summary" data-i18n="sec04.th_summary">Implementation &amp; Architecture</span>
-            <span class="col-head col-stack" data-i18n="sec04.th_stack">Core Stack</span>
-            <span class="col-head col-action" data-i18n="sec04.th_action">Repository</span>
-          </div>
-          <div id="index-table-body" class="index-table-body" role="list"></div>
-        </div>
-
-        <div id="index-empty-state" class="index-empty-state" hidden>
-          <p data-i18n="sec04.empty_text">No implementations match your filter.</p>
-          <button id="index-reset-btn" class="btn btn-outline btn-sm" type="button" data-i18n="sec04.empty_btn">Reset filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / Job Offer Matcher & Compatibility Engine -->
-    <section id="matcher" class="section" aria-labelledby="matcher-title">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <div class="section-eyebrow" data-i18n="matcher.eyebrow"><span>05</span> Compatibility Engine</div>
-            <h2 id="matcher-title" class="section-title" data-i18n="matcher.title">Analyseur d'Offre &amp; Projets Pertinents</h2>
-          </div>
-          <div class="archive-header-side">
-            <p class="section-desc" data-i18n="matcher.desc">
-              Déposez une offre d'emploi ou collez une description : le moteur évalue en direct l'adéquation technique, filtre les compétences validées et extrait les projets GitHub de Luis les plus pertinents.
-            </p>
-          </div>
-        </div>
-
-        <!-- Minimalist Ingestion Toolbar -->
-        <div class="index-toolbar matcher-toolbar">
-          <div class="index-filter-tabs matcher-preset-tabs" role="tablist" aria-label="Presets d'offres">
-            <span class="matcher-toolbar-label" data-i18n="matcher.preset_label">Exemples :</span>
-            <button class="index-tab active" type="button" data-preset="aerospace" data-i18n="matcher.preset_aero">NASA USLI</button>
-            <button class="index-tab" type="button" data-preset="hpc" data-i18n="matcher.preset_hpc">HPC &amp; CUDA</button>
-            <button class="index-tab" type="button" data-preset="kernel" data-i18n="matcher.preset_kernel">Linux Kernel</button>
-            <button class="index-tab" type="button" data-preset="embedded" data-i18n="matcher.preset_embedded">Firmware &amp; FPGA</button>
-            <button class="index-tab" type="button" data-preset="ai" data-i18n="matcher.preset_ai">IA &amp; CFD</button>
-            <button class="index-tab" type="button" data-preset="network" data-i18n="matcher.preset_network">Systèmes Réseau</button>
-          </div>
-
-          <div class="matcher-toolbar-actions">
-            <label class="btn btn-outline btn-sm matcher-file-btn" for="matcher-file-input">
-              <span data-i18n="matcher.import_file">Importer un fichier (PDF / TXT) ↗</span>
-            </label>
-            <input type="file" id="matcher-file-input" class="matcher-file-input" accept=".txt,.md,.pdf,.rtf,.text" aria-hidden="true">
-          </div>
-        </div>
-
-        <!-- Ingestion Dock & Text Area -->
-        <div class="index-table-wrapper matcher-input-dock">
-          <!-- Subtle Drag & Drop Strip -->
-          <div class="matcher-drop-strip" id="matcher-dropzone" tabindex="0" role="button" aria-label="Déposer une offre d'emploi">
-            <div class="matcher-drop-strip-left">
-              <span class="matcher-strip-icon" aria-hidden="true">↳</span>
-              <span class="matcher-strip-text" data-i18n="matcher.drop_text"><strong>Glissez-déposez une offre d'emploi ici</strong> (PDF, TXT, Markdown) ou collez ci-dessous</span>
-            </div>
-            <span class="matcher-strip-tag" data-i18n="matcher.drop_tag">Traitement 100% local</span>
-          </div>
-
-          <div class="matcher-input-body">
-            <textarea id="matcher-job-text" class="matcher-textarea" rows="4" placeholder="Collez ici la description ou les prérequis d'une offre (ex: Embedded Software, C++20, CUDA, LoRa telemetry, Linux kernel, RTOS, lock-free, FPGA, Python...)..." data-i18n-attr="placeholder:matcher.textarea_placeholder"></textarea>
-            
-            <div class="matcher-input-footer">
-              <div class="matcher-footer-buttons">
-                <button id="matcher-btn-analyze" class="btn btn-primary btn-sm" type="button" data-i18n="matcher.btn_analyze">
-                  Analyser l'adéquation
-                </button>
-                <button id="matcher-btn-reset" class="btn btn-ghost btn-sm" type="button" data-i18n="matcher.btn_reset">Effacer</button>
-              </div>
-              <span class="matcher-status-text" id="matcher-status-text" data-i18n="matcher.status">Analyse temps réel active</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Results Display Panel -->
-        <div class="matcher-results" id="matcher-results">
-          <!-- Telemetry Assessment Banner -->
-          <div class="index-table-wrapper matcher-telemetry-banner">
-            <div class="matcher-telemetry-top">
-              <div class="matcher-telemetry-score-box">
-                <div class="matcher-score-digit-wrap">
-                  <span class="matcher-score-digit" id="matcher-score-num">96%</span>
-                  <span class="matcher-score-digit-sub" id="matcher-score-sub" data-i18n="matcher.score_sub">ADÉQUATION</span>
-                </div>
-                <!-- Precision Segmented Progress Bar -->
-                <div class="matcher-convergence-gauge" title="Convergence d'adéquation">
-                  <div class="matcher-gauge-bar" id="matcher-gauge-bar" style="width: 96%;"></div>
-                </div>
-                <!-- Micro Sub-metrics (Vector breakdown) -->
-                <div class="matcher-submetrics-wrap">
-                  <div class="matcher-submetric">
-                    <span class="matcher-submetric-label" data-i18n="matcher.metric_stack">Stack</span>
-                    <span class="matcher-submetric-val" id="matcher-metric-stack-val">98%</span>
-                  </div>
-                  <div class="matcher-submetric">
-                    <span class="matcher-submetric-label" data-i18n="matcher.metric_domain">Domaine</span>
-                    <span class="matcher-submetric-val" id="matcher-metric-domain-val">95%</span>
-                  </div>
-                  <div class="matcher-submetric">
-                    <span class="matcher-submetric-label" data-i18n="matcher.metric_standards">Normes</span>
-                    <span class="matcher-submetric-val" id="matcher-metric-standards-val">94%</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="matcher-telemetry-meta">
-                <div class="matcher-badge-row">
-                  <span class="index-domain-badge index-domain-badge--aerospace" id="matcher-domain-badge">Aerospace &amp; Flight Software</span>
-                  <span class="index-domain-badge index-domain-badge--systems" id="matcher-fit-badge">Excellente Adéquation</span>
-                </div>
-                <h3 class="matcher-verdict-title" id="matcher-verdict-title">Profil directement aligné sur vos exigences techniques</h3>
-                <p class="matcher-verdict-desc" id="matcher-verdict-desc">
-                  Ce poste correspond directement au travail de télémétrie vol développé pour NASA Student Launch et à l'architecture C++20 bas niveau.
-                </p>
-              </div>
-
-              <div class="matcher-telemetry-action">
-                <button id="matcher-btn-copy-report" class="btn btn-outline btn-sm" type="button">
-                  <span id="matcher-copy-text" data-i18n="matcher.btn_copy">Copier la synthèse 📋</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Breakdown Grid with Balanced Proportions -->
-          <div class="matcher-breakdown-layout">
-            <!-- Left Column: Compétences Validées & Expériences Clés -->
-            <div class="index-table-wrapper matcher-card-panel">
-              <div class="matcher-panel-header">
-                <h4 class="matcher-panel-title" data-i18n="matcher.skills_title">Compétences Validées</h4>
-                <span class="index-tag-chip" id="matcher-skills-count">8 détectées</span>
-              </div>
-              <div class="matcher-skills-list" id="matcher-skills-box">
-                <!-- Chips injected dynamically -->
-              </div>
-
-              <div class="matcher-panel-header matcher-panel-header--secondary">
-                <h4 class="matcher-panel-title" data-i18n="matcher.exp_title">Expériences Alignées</h4>
-              </div>
-              <div class="matcher-exp-list" id="matcher-exp-list">
-                <!-- Exp cards injected dynamically -->
-              </div>
-            </div>
-
-            <!-- Right Column: Projets en Accord Direct -->
-            <div class="index-table-wrapper matcher-card-panel">
-              <div class="matcher-panel-header">
-                <h4 class="matcher-panel-title" data-i18n="matcher.proj_title">Projets Ciblés en Accord</h4>
-                <span class="index-tag-chip" id="matcher-proj-count">Top 4</span>
-              </div>
-              <div class="matcher-projects-container" id="matcher-projects-list">
-                <!-- Projects injected dynamically -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 / Contact -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-container reveal">
-          <div class="contact-layout">
-            <div>
-              <div class="section-eyebrow" data-i18n="contact.eyebrow"><span>06</span> Contact</div>
-              <h2 id="contact-title" class="section-title" data-i18n="contact.title">Let's build something deterministic.</h2>
-              <p class="contact-statement" data-i18n="contact.statement">
-                Available for <strong>engineering roles</strong> in the US &amp; Remote — Embedded Systems, Flight Software, High-Performance Computing, or Applied AI.
-              </p>
-              <p class="contact-statement contact-statement--small" data-i18n="contact.statement_sub">
-                F-1 visa (OPT/CPT eligible), J-1 / JPI sponsorship eligible. Academic reference on request (Prof. Dan Cregg, CSULB).
-              </p>
-              <div class="hero-actions contact-actions">
-                <a class="btn btn-primary" href="mailto:luis.fernandes.contact@gmail.com" data-i18n="contact.btn_email">Email me <span aria-hidden="true">→</span></a>
-                <a class="btn btn-outline" href="assets/resume_systems.pdf" target="_blank" rel="noreferrer" data-i18n="contact.btn_resume">Resume (PDF) <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-
-            <div class="contact-links-grid" aria-label="Contact links">
-              <a class="contact-link-card" href="mailto:luis.fernandes.contact@gmail.com">
-                <div><span class="link-label">Email</span><div class="link-val">luis.fernandes.contact@gmail.com</div></div>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a class="contact-link-card" href="https://www.linkedin.com/in/luisfernandes-eng" target="_blank" rel="noreferrer">
-                <div><span class="link-label">LinkedIn</span><div class="link-val">linkedin.com/in/luisfernandes-eng</div></div>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a class="contact-link-card" href="https://github.com/Luis1454" target="_blank" rel="noreferrer">
-                <div><span class="link-label">GitHub</span><div class="link-val">github.com/Luis1454</div></div>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a class="contact-link-card" href="https://www.youtube.com/@_LuisFernandes_/" target="_blank" rel="noreferrer">
-                <div><span class="link-label">YouTube demos</span><div class="link-val">@_LuisFernandes_</div></div>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand" data-i18n="footer.brand">
-        <strong>Luis Fernandes</strong> — Systems &amp; Embedded Software Engineer
-      </div>
-      <div class="footer-domain">
-        <span>© <span id="current-year">2026</span> · luisfernandes.tech</span>
-        <a class="footer-top" href="#top" data-i18n="footer.top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Project Execution Showcase Modal -->
-  <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
-    <div class="project-modal-dialog">
-      <div class="project-modal-header">
-        <div class="project-modal-title-group">
-          <div class="project-modal-meta">
-            <span id="modal-project-badge" class="index-domain-badge"></span>
-            <span id="modal-project-module" class="project-modal-module"></span>
-          </div>
-          <h3 id="modal-project-title" class="project-modal-title"></h3>
-        </div>
-        <button id="project-modal-close" class="project-modal-close" type="button" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="project-modal-body">
-        <div class="project-modal-visual">
-          <img id="modal-project-img" src="" alt="Execution Terminal Capture" class="project-modal-img">
-        </div>
-
-        <div class="project-modal-info">
-          <div class="modal-info-section">
-            <h4 class="modal-section-title" data-i18n="modal.architecture">Architecture &amp; Conception</h4>
-            <p id="modal-project-summary" class="modal-summary-text"></p>
-          </div>
-
-          <div class="modal-info-section" id="modal-why-section">
-            <h4 class="modal-section-title" data-i18n="modal.significance">Enjeu &amp; Objectif Technique</h4>
-            <p id="modal-project-why" class="modal-why-text"></p>
-          </div>
-
-          <div class="modal-info-section">
-            <h4 class="modal-section-title" data-i18n="modal.stack">Primitives &amp; Technologies</h4>
-            <div id="modal-project-stack" class="modal-chips"></div>
-          </div>
-
-          <div class="modal-info-section" id="modal-metrics-section">
-            <h4 class="modal-section-title" data-i18n="modal.metrics">Télémétrie d'Exécution</h4>
-            <div id="modal-project-metrics" class="modal-metrics-grid"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-modal-footer">
-        <a id="modal-project-github" class="btn btn-primary btn-sm" href="" target="_blank" rel="noreferrer">
-          <span data-i18n="modal.view_repo">Consulter le code source sur GitHub ↗</span>
-        </a>
-        <button id="modal-close-btn" class="btn btn-outline btn-sm" type="button">
-          <span data-i18n="modal.close">Fermer</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script src="assets/data/projects.js"></script>
-  <script src="main.js"></script>
+<noscript><h1>Luis Fernandes</h1><p>Luis Fernandes, ingénieur logiciel systèmes : C, C++, Linux, embarqué, calcul et simulation. Cherche un stage de fin d’études ou un premier poste.</p><p><a href="assets/resume_systems.pdf">CV (PDF)</a> · <a href="mailto:luis.fernandes.contact@gmail.com">luis.fernandes.contact@gmail.com</a> · <a href="https://github.com/Luis1454">GitHub</a> · <a href="https://www.linkedin.com/in/luisfernandes-eng">LinkedIn</a></p></noscript>
+<template id="app">
+<div style="position:relative;min-height:100%;overflow:hidden;background:#FFF6F1;color:#2A1B4A;font-family:Figtree,sans-serif;font-size:16px;line-height:1.5">
+<section id="accueil" style="position:relative;color:#2A1B4A;"><canvas ref="{{ l_grid }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 24px 170px;box-sizing:border-box">
+<header style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px">Luis Fernandes</span>
+<nav style="flex-wrap:wrap;gap:4px"><a href="#parcours" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.path }}</a><a href="#aero" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_aero }}</a><a href="#ia" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_ai }}</a><a href="#embarque" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_emb }}</a><a href="#systemes" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_sys }}</a><a href="#simulation" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_hpc }}</a><a href="#rendu" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600">{{ t.n_gfx }}</a></nav>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" onClick="{{ swap }}" style="background:#FFF6F1;border:2px solid #2A1B4A;border-radius:12px">{{ langLabel }}</button><a class="btn" href="assets/resume_systems.pdf" style="background:#FFF6F1;border:2px solid #2A1B4A;border-radius:12px">{{ t.cv }}</a><a class="btn" href="mailto:luis.fernandes.contact@gmail.com" style="background:#2A1B4A;color:#FFF6F1;border-radius:12px">{{ t.write }}</a></div></header>
+<div style="display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;padding:80px 0 96px">
+<div style="flex:999 1 560px;min-width:0"><h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(42px,7vw,88px);line-height:1.04;margin:0 0 26px"><span style="display:block">{{ t.ibuild }}</span><span class="word" style="display:block;color:#D63A1C">{{ word }}<span class="cur"></span></span></h1>
+<p style="font-size:22px;line-height:1.55;margin:0;max-width:640px">{{ t.who }} <strong style="background:linear-gradient(transparent 62%,#FFC94D 62%)">{{ t.now }}</strong>. {{ t.more }}</p></div>
+<div class="portrait" style="flex:0 1 320px;width:100%;max-width:320px;aspect-ratio:1/1.06;position:relative">
+<div style="position:absolute;left:6%;right:6%;bottom:0;aspect-ratio:1;border-radius:50%;background:#FFC94D"></div>
+<div style="position:absolute;left:6%;right:6%;bottom:0;top:0;overflow:hidden;border-radius:0 0 999px 999px"><img src="assets/refonte/portrait.webp" alt="Portrait de Luis Fernandes" style="position:absolute;bottom:0;left:-6%;width:112%;display:block"></div></div></div>
+<div id="parcours" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 480px;min-width:0"><h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:34px;margin:0 0 14px">{{ t.xp }}</h2><ul style="list-style:none;margin:0;padding:0"><sc-for list="{{ t.xps }}" as="e" hint-placeholder-count="3"><li style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:18px 0;border-top:2px solid #2A1B4A"><span style="flex:none;width:96px;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800;line-height:1;color:#D63A1C">{{ e.y }}</span><span style="flex:1 1 240px;min-width:0"><span style="display:block;font-size:20px;font-weight:700;line-height:1.25">{{ e.org }}</span><span style="display:block;font-weight:600">{{ e.title }}</span><span style="display:block;color:#5B4C77;font-size:15px">{{ e.date }}. {{ e.text }}</span></span></li></sc-for></ul></div>
+<div style="flex:1 1 420px;min-width:0"><h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:34px;margin:0 0 14px">{{ t.ed }}</h2><ul style="list-style:none;margin:0;padding:0"><sc-for list="{{ t.eds }}" as="e" hint-placeholder-count="3"><li style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:18px 0;border-top:2px solid #2A1B4A"><span style="flex:none;width:96px;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:800;line-height:1;color:#0B6E70">{{ e.y }}</span><span style="flex:1 1 240px;min-width:0"><span style="display:block;font-size:20px;font-weight:700;line-height:1.25">{{ e.org }}</span><span style="display:block;font-weight:600">{{ e.title }}</span><span style="display:block;color:#5B4C77;font-size:15px">{{ e.date }}. {{ e.text }}</span></span></li></sc-for></ul></div></div></div></section><section id="aero" style="position:relative;color:#F2F6FF;"><canvas ref="{{ l_cfd }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:290px 24px 640px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#FFB454">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_aero }}" aria-label="{{ t.c_aero }}" style="color:#F2F6FF"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_aero }}</p><div ref="{{ ref_aero }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_aero.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_aero.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_aero.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_aero.cur.src }}" alt="{{ st_aero.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_aero.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_aero.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_aero.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_aero.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_aero.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_aero.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_aero }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #5C7099;border-radius:12px;color:#F2F6FF">←</button><button type="button" class="btn" onClick="{{ fwd_aero }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #5C7099;border-radius:12px;color:#F2F6FF">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #5C7099;border-radius:12px;color:#F2F6FF">{{ pauseLabel }}</button><sc-if value="{{ st_aero.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_aero.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_aero.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_aero.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#FFB454" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="ia" style="position:relative;color:#2A1B4A;"><canvas ref="{{ l_net }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:290px 24px 290px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#6B35C9">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_ai }}" aria-label="{{ t.c_ai }}" style="color:#2A1B4A"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_ai }}</p><div ref="{{ ref_ai }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_ai.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_ai.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_ai.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_ai.cur.src }}" alt="{{ st_ai.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_ai.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_ai.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_ai.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_ai.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_ai.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_ai.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_ai }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">←</button><button type="button" class="btn" onClick="{{ fwd_ai }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">{{ pauseLabel }}</button><sc-if value="{{ st_ai.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_ai.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_ai.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_ai.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#6B35C9" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="embarque" style="position:relative;color:#EAFBF1;"><canvas ref="{{ l_pcb }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:290px 24px 290px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#FFC94D">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_emb }}" aria-label="{{ t.c_emb }}" style="color:#EAFBF1"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_emb }}</p><div ref="{{ ref_emb }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_emb.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_emb.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_emb.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_emb.cur.src }}" alt="{{ st_emb.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_emb.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_emb.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_emb.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_emb.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_emb.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_emb.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_emb }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #4F8A73;border-radius:12px;color:#EAFBF1">←</button><button type="button" class="btn" onClick="{{ fwd_emb }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #4F8A73;border-radius:12px;color:#EAFBF1">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #4F8A73;border-radius:12px;color:#EAFBF1">{{ pauseLabel }}</button><sc-if value="{{ st_emb.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_emb.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_emb.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_emb.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#FFC94D" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="systemes" style="position:relative;color:#F9EFDD;"><canvas ref="{{ l_matrix }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:290px 24px 290px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#9BD18B">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_sys }}" aria-label="{{ t.c_sys }}" style="color:#F9EFDD"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_sys }}</p><div ref="{{ ref_sys }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_sys.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_sys.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_sys.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_sys.cur.src }}" alt="{{ st_sys.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_sys.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_sys.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_sys.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_sys.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_sys.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_sys.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_sys }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #8A7558;border-radius:12px;color:#F9EFDD">←</button><button type="button" class="btn" onClick="{{ fwd_sys }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #8A7558;border-radius:12px;color:#F9EFDD">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #8A7558;border-radius:12px;color:#F9EFDD">{{ pauseLabel }}</button><sc-if value="{{ st_sys.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_sys.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_sys.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_sys.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#FFB000" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="simulation" style="position:relative;color:#EEF1FF;"><canvas ref="{{ l_nbody }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:860px 24px 230px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#8FB4FF">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_hpc }}" aria-label="{{ t.c_hpc }}" style="color:#EEF1FF"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_hpc }}</p><div ref="{{ ref_hpc }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_hpc.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_hpc.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_hpc.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_hpc.cur.src }}" alt="{{ st_hpc.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_hpc.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_hpc.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_hpc.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_hpc.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_hpc.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_hpc.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_hpc }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #56649A;border-radius:12px;color:#EEF1FF">←</button><button type="button" class="btn" onClick="{{ fwd_hpc }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #56649A;border-radius:12px;color:#EEF1FF">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #56649A;border-radius:12px;color:#EEF1FF">{{ pauseLabel }}</button><sc-if value="{{ st_hpc.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_hpc.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_hpc.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_hpc.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#8FB4FF" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="rendu" style="position:relative;color:#2A1B4A;"><canvas ref="{{ l_terrain }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:290px 24px 600px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#D63A1C">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_gfx }}" aria-label="{{ t.c_gfx }}" style="color:#2A1B4A"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_gfx }}</p><div ref="{{ ref_gfx }}" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 540px;min-width:0">
+<div style="position:relative;aspect-ratio:16/10">
+<sc-if value="{{ st_gfx.prev }}" hint-placeholder-val="{{ false }}"><img src="{{ st_gfx.prev }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px"></sc-if>
+<div data-frame="1" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;border-radius:20px;overflow:hidden;background:#0B0A12;box-shadow:0 18px 40px rgba(10,6,24,.28)"><sc-if value="{{ st_gfx.cur.src }}" hint-placeholder-val="{{ true }}"><img src="{{ st_gfx.cur.src }}" alt="{{ st_gfx.cur.title }}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ st_gfx.cur.pts }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;box-sizing:border-box;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:clamp(14px,2vw,20px)"><ul style="margin:0;padding-left:20px;line-height:2.1"><sc-for list="{{ st_gfx.cur.pts }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for></ul><span style="color:#FFB454">{{ st_gfx.cur.soon }}</span></div></sc-if></div></div>
+<div aria-hidden="true" style="height:18px"></div>
+<div data-hold="1"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.15">{{ st_gfx.cur.title }}</h3>
+<p style="margin:4px 0 8px;font-size:19px;font-weight:700">{{ st_gfx.cur.line }}</p><p style="margin:0 0 10px;max-width:640px;min-height:3em">{{ st_gfx.cur.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn" onClick="{{ back_gfx }}" aria-label="{{ t.prev }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">←</button><button type="button" class="btn" onClick="{{ fwd_gfx }}" aria-label="{{ t.next }}" style="min-width:46px;padding:0 14px;background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">→</button><button type="button" class="btn" onClick="{{ togglePause }}" style="background:none;border:2px solid #2A1B4A;border-radius:12px;color:#2A1B4A">{{ pauseLabel }}</button><sc-if value="{{ st_gfx.cur.url }}" hint-placeholder-val="{{ true }}"><a href="{{ st_gfx.cur.url }}" style="display:inline-flex;align-items:center;min-height:46px;margin-left:8px;font-weight:700">{{ t.code }}</a></sc-if></div></div></div>
+<div data-hold="1" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:{{ st_gfx.cols }};gap:12px;align-content:start">
+<sc-for list="{{ st_gfx.thumbs }}" as="p" hint-placeholder-count="6"><button type="button" data-thumb="{{ p.idx }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" class="thumb" style="min-width:0;padding:0;border:0;background:none;text-align:left"><span style="display:block;position:relative"><svg aria-hidden="true" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:{{ p.ring }};pointer-events:none"><rect x="1.5" y="1.5" rx="13" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect><rect data-ring="1" x="1.5" y="1.5" rx="13" fill="none" stroke="#D63A1C" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="width:calc(100% - 3px);height:calc(100% - 3px)"></rect></svg><span class="th" style="display:block;aspect-ratio:16/10;border-radius:10px;background-position:{{ p.pos }};opacity:{{ p.dim }}"><sc-if value="{{ p.pts }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:10px;background:#16233D;color:#F2F6FF;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ p.tag }}</span></sc-if></span></span><span style="display:block;margin-top:8px;font-size:13px;line-height:1.3;font-weight:600">{{ p.title }}</span></button></sc-for></div></div></div></section><section id="contact" style="position:relative;color:#2A1B4A;"><canvas ref="{{ l_grid2 }}" aria-hidden="true" style="position:absolute;left:0;top:0;height:100%;width:100%;z-index:0;pointer-events:none;"></canvas><div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:150px 24px 90px;box-sizing:border-box"><h2 style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:clamp(26px,4.6vw,54px);line-height:1.2;margin:0 0 10px;min-height:1.2em;overflow-wrap:anywhere"><span style="color:#D63A1C">$ </span><span ref="{{ typeRef }}" data-cmd="{{ t.c_end }}" aria-label="{{ t.c_end }}" style="color:#2A1B4A"></span><span class="cur"></span></h2><p style="margin:0 0 34px;font-size:20px;max-width:640px">{{ t.d_end }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:luis.fernandes.contact@gmail.com" style="background:#2A1B4A;color:#FFF6F1;border-radius:12px">{{ t.write }}</a><a class="btn" href="assets/resume_systems.pdf" style="background:#FFF6F1;border:2px solid #2A1B4A;border-radius:12px">{{ t.cv }}</a><a class="btn" href="https://www.linkedin.com/in/luisfernandes-eng" style="background:#FFF6F1;border:2px solid #2A1B4A;border-radius:12px">LinkedIn</a><a class="btn" href="https://github.com/Luis1454" style="background:#FFF6F1;border:2px solid #2A1B4A;border-radius:12px">GitHub</a><a class="btn" href="projets.html" style="background:#D63A1C;color:#fff;border-radius:12px">{{ t.all }}</a></div></div></section>
+</div>
+</template>
 </body>
 </html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Fernandes, tous les projets</title>
+<meta name="description" content="Les projets de Luis Fernandes : systèmes, calcul, réseau, rendu 3D et algorithmes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luis Fernandes, tous les projets">
+<meta property="og:description" content="Les projets de Luis Fernandes : systèmes, calcul, réseau, rendu 3D et algorithmes.">
+<meta property="og:image" content="https://luisfernandes.tech/assets/luis-fernandes.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<style>body{margin:0}a{color:#2440D8}a:hover{color:#14247A}
+.cap{background-color:#0E1A2B;background-image:url(assets/refonte/gallery-sprite.jpg);background-size:600% 900%}
+.doms{display:flex;flex-direction:column;align-items:stretch}@media (max-width:760px){.doms{flex-direction:row;flex-wrap:wrap;gap:8px}.doms button{width:auto!important;border:1px solid #76869A!important}}
+.phare{grid-column:span 2}@media (max-width:760px){.phare{grid-column:auto}}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2440D8;outline-offset:3px}</style>
+<script src="assets/refonte/runtime.js" defer></script>
+<script src="assets/refonte/gallery.js" defer></script>
+</head>
+<body>
+<noscript><h1>Luis Fernandes, projets</h1><p><a href="assets/resume_systems.pdf">CV (PDF)</a> · <a href="mailto:luis.fernandes.contact@gmail.com">luis.fernandes.contact@gmail.com</a> · <a href="https://github.com/Luis1454">GitHub</a> · <a href="https://www.linkedin.com/in/luisfernandes-eng">LinkedIn</a></p></noscript>
+<template id="app">
+<div style="background:#F5F7F8;color:#0E1A2B;font-family:Archivo,sans-serif;font-size:16px;min-height:900px">
+
+
+<sc-if value="{{ ouvert }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;top:0;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;z-index:5">
+<button type="button" aria-label="Fermer la fiche" onClick="{{ fermer }}" style="flex:1;border:0;padding:0;background:rgba(14,26,43,0.55);cursor:pointer"></button>
+<div role="dialog" aria-modal="true" style="width:min(600px,100%);box-sizing:border-box;background:#fff;overflow-y:auto;padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px">
+<button type="button" onClick="{{ fermer }}" style="align-self:flex-end;min-height:44px;padding:0 16px;border:1px solid #76869A;border-radius:6px;background:none;font:inherit;cursor:pointer;flex:none">Fermer</button>
+<sc-if value="{{ f.img }}" hint-placeholder-val="{{ true }}"><div class="cap" style="width:100%;aspect-ratio:16/10;flex:none;border-radius:6px;background-position:{{ f.pos }}"></div></sc-if>
+<div><h2 style="margin:0 0 6px;font-size:28px;line-height:1.15;font-stretch:112%">{{ f.t }}</h2><p style="margin:0;color:#4A586B;font-size:15px">{{ f.meta }}</p></div>
+<p style="margin:0;font-size:18px;line-height:1.5">{{ f.s }}</p>
+<sc-if value="{{ f.aOk }}" hint-placeholder-val="{{ true }}"><div><h3 style="margin:0 0 8px;font-size:16px">{{ f.titreOk }}</h3><ul style="margin:0;padding-left:20px;line-height:1.5"><sc-for list="{{ f.ok }}" as="x" hint-placeholder-count="3"><li style="margin-bottom:8px">{{ x }}</li></sc-for></ul></div></sc-if>
+<sc-if value="{{ f.aNon }}" hint-placeholder-val="{{ false }}"><div style="background:#FFF1B8;border-radius:6px;padding:16px 18px"><h3 style="margin:0 0 8px;font-size:16px">Pas encore</h3><ul style="margin:0;padding-left:20px;line-height:1.5"><sc-for list="{{ f.non }}" as="x" hint-placeholder-count="2"><li>{{ x }}</li></sc-for></ul></div></sc-if>
+<sc-if value="{{ f.u }}" hint-placeholder-val="{{ true }}"><a href="{{ f.u }}" style="min-height:44px;display:inline-flex;align-items:center;font-weight:600">{{ f.lien }}</a></sc-if>
+</div></div>
+</sc-if>
+<div style="max-width:1280px;margin:0 auto;padding:0 28px;box-sizing:border-box">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:28px 0 24px">
+<div style="display:flex;align-items:center;gap:16px;flex:1 1 560px;min-width:0">
+<img src="assets/refonte/portrait.jpg" alt="Portrait de Luis Fernandes" style="width:64px;height:64px;border-radius:50%">
+<div><h1 style="margin:0;font-size:28px;font-weight:800;font-stretch:118%"><a href="index.html" style="color:inherit;text-decoration:none">Luis Fernandes</a></h1>
+<p style="margin:4px 0 0;line-height:1.45;color:#4A586B">Systèmes, calcul et embarqué. Étudiant à Epitech Paris, je cherche un stage de fin d’études ou un premier poste.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="assets/resume_systems.pdf" style="min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #0E1A2B;border-radius:6px;color:#0E1A2B;text-decoration:none;font-weight:600">CV (PDF)</a>
+<a href="mailto:luis.fernandes.contact@gmail.com" style="min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:6px;background:#2440D8;color:#fff;text-decoration:none;font-weight:600">M’écrire</a>
+</div>
+</header>
+
+<nav style="display:flex;gap:32px;border-bottom:1px solid #D3DAE0;margin-bottom:32px">
+<sc-for list="{{ vues }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="min-height:48px;padding:0;background:none;border:0;border-bottom:3px solid {{ v.bar }};font:inherit;font-weight:600;color:#0E1A2B;cursor:pointer">{{ v.label }}</button></sc-for>
+</nav>
+
+<sc-if value="{{ vueProjets }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<aside style="flex:1 1 220px;max-width:100%;display:flex;flex-direction:column;gap:24px">
+<div><label for="q" style="display:block;font-weight:600;margin-bottom:8px">Rechercher</label><input id="q" type="search" value="{{ q }}" onInput="{{ saisir }}" placeholder="ptrace, raylib, réseau…" style="width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #76869A;border-radius:6px;background:#fff;color:#0E1A2B;font:inherit;font-size:15px"></div>
+<div><div style="font-weight:600;margin-bottom:8px">Domaine</div><div class="doms">
+<sc-for list="{{ domaines }}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;align-items:center;padding:0 10px;border:0;border-radius:6px;background:{{ d.fond }};color:{{ d.texte }};font:inherit;font-size:15px;text-align:left;cursor:pointer"><span>{{ d.label }}</span><span>{{ d.n }}</span></button></sc-for></div></div>
+<div><label for="lang" style="display:block;font-weight:600;margin-bottom:8px">Langage</label><select id="lang" value="{{ lang }}" onChange="{{ choisirLang }}" style="width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #76869A;border-radius:6px;background:#fff;color:#0E1A2B;font:inherit;font-size:15px"><option value="Tous">Tous</option><option value="C">C</option><option value="C++">C++</option><option value="Python">Python</option><option value="Haskell">Haskell</option><option value="CUDA">CUDA</option></select></div>
+<div><button type="button" onClick="{{ basculerOffre }}" aria-expanded="{{ offreOuverte }}" style="width:100%;min-height:44px;padding:0 12px;border:1px solid #2440D8;border-radius:6px;background:none;color:#2440D8;font:inherit;font-weight:600;font-size:15px;cursor:pointer">Comparer avec une offre</button>
+<sc-if value="{{ offreOuverte }}" hint-placeholder-val="{{ false }}"><label for="offre" style="display:block;margin:12px 0 8px;font-size:14px;line-height:1.45;color:#4A586B">Collez le texte de votre offre : les projets les plus proches passent devant. Il reste dans votre navigateur.</label><textarea id="offre" rows="6" onInput="{{ ecrire }}" value="{{ offre }}" placeholder="Développeur C++ sous Linux, réseau…" style="width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #76869A;border-radius:6px;background:#fff;color:#0E1A2B;font:inherit;font-size:15px;padding:10px 12px;line-height:1.45;resize:vertical"></textarea></sc-if></div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding-bottom:64px">
+<p aria-live="polite" style="margin:0 0 20px;color:#4A586B">{{ compte }}</p>
+<div style="display:flex;flex-direction:column;gap:48px">
+<sc-for list="{{ groupes }}" as="g" hint-placeholder-count="2"><section>
+<sc-if value="{{ g.titre }}" hint-placeholder-val="{{ true }}"><h2 style="margin:0 0 16px;font-size:22px;font-stretch:112%">{{ g.titre }}</h2></sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(236px,100%),1fr));grid-auto-flow:row dense;gap:32px 20px;align-items:start"><sc-for list="{{ g.items }}" as="p" hint-placeholder-count="6"><button type="button" onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;text-align:left;font:inherit;color:#0E1A2B;cursor:pointer;min-width:0">
+<sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><span class="cap" style="display:block;width:100%;aspect-ratio:16/10;border-radius:6px;background-position:{{ p.pos }}"></span></sc-if>
+<sc-if value="{{ p.noimg }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;border-radius:6px;background:#DDE3E8;color:#3D4B5E;font-size:14px">Capture à ajouter</span></sc-if>
+<span style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><strong style="font-size:16px;line-height:1.25">{{ p.t }}</strong><span style="color:#4A586B;font-size:14px;white-space:nowrap">{{ p.a }}</span></span>
+<span style="color:#4A586B;font-size:14px;margin-top:-6px">{{ p.langs }}</span>
+<sc-if value="{{ p.mots }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;background:#FFF1B8;border-radius:4px;padding:3px 8px;align-self:flex-start">{{ p.mots }}</span></sc-if>
+</button></sc-for></div>
+</section></sc-for>
+</div>
+<sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}"><p style="line-height:1.5">Aucun projet ne correspond.</p><button type="button" onClick="{{ reset }}" style="min-height:44px;padding:0 18px;border:1px solid #0E1A2B;border-radius:6px;background:none;font:inherit;cursor:pointer">Effacer les filtres</button></sc-if>
+</main>
+</div>
+</sc-if>
+
+<sc-if value="{{ vueParcours }}" hint-placeholder-val="{{ false }}"><main style="max-width:860px;padding-bottom:64px"><ul style="list-style:none;margin:0;padding:0"><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">2021 à juin 2027</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">Epitech Paris</strong>Master systèmes et logiciel. libc en assembleur x86-64, outils d’inspection ELF, simulateur de circuits.</div></li><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">2025 à 2026</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">California State University, Long Beach</strong>Année d’échange : conception de SoC, logique, traitement du signal, machine learning.</div></li><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">2026</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">Long Beach Rocketry</strong>Logiciel de télémétrie et de station sol, au stade de prototype.</div></li><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">avril à août 2025</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">X’Prochem, Lille</strong>Stage : logiciel de laboratoire pour la synthèse de peptides, PostgreSQL, spectrométrie de masse.</div></li><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">2023 à 2025</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">Monstock, Reims</strong>Tests Android et automatisation avec Appium.</div></li><li style="display:flex;flex-wrap:wrap;gap:4px 32px;padding:22px 0;border-top:1px solid #D3DAE0"><span style="flex:0 0 180px;color:#4A586B">juillet à octobre 2023</span><div style="flex:1 1 420px;line-height:1.5"><strong style="display:block;font-size:19px">Indium Solutions</strong>Stage : ERP et import de stocks en masse.</div></li></ul></main></sc-if>
+
+<footer style="display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid #D3DAE0;padding:24px 0 40px">
+<a href="mailto:luis.fernandes.contact@gmail.com" style="min-height:44px;display:inline-flex;align-items:center">luis.fernandes.contact@gmail.com</a>
+<a href="https://github.com/Luis1454" style="min-height:44px;display:inline-flex;align-items:center">GitHub</a>
+<a href="https://www.linkedin.com/in/luisfernandes-eng" style="min-height:44px;display:inline-flex;align-items:center">LinkedIn</a>
+<a href="https://www.youtube.com/@_LuisFernandes_/" style="min-height:44px;display:inline-flex;align-items:center">YouTube</a>
+</footer>
+</div></div>
+</template>
+</body>
+</html>
