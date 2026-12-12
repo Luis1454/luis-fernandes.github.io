@@ -37,8 +37,9 @@ class Component extends DCLogic {
 
   BG = { grid: '#FFF6F1', grid2: '#FFF6F1', grid3: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' };
   visible(el) { const s = el.closest('section'); if (!s || !s.classList.contains('live')) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+  signalling() { return !!(((this._sim && this._sim.live) || this._charge > 0) && performance.now() - this._last < 100); }
   frame() {
-    const still = this.still(), t = this.t += 2;
+    const still = this.still(), t = this.t += this.signalling() ? 1 : 2;
     for (const [kind, el] of Object.entries(this.layers)) {
       if (!this.visible(el) || (el.parentElement.dataset.frozen && el._w)) continue;   // section recouverte : décor figé
       const w = el.clientWidth, h = el.clientHeight;
@@ -597,53 +598,202 @@ void main(){
 
   // raccords : en haut, la couleur de la section précédente se fond dans celle-ci ; en bas, l'animation s'éteint sur le fond uni
   // zones calmes : sous les titres et les textes, le fond perd son relief (il ne disparaît pas)
-  // nuage de l'accueil : les mots sont placés par l'embedding (embedding.js), tournent lentement, vont et viennent ;
-  // au survol, un mot s'allume avec ses plus proches voisins
-  cloud(ctx, w, h, m, t) {
-    const n = w < 700 ? 30 : EMB.length, lang = this.state.lang === 'fr' ? 0 : 1, still = this.still();
-    const a = .6 + t * .0016 + (m.x > -999 ? (m.x / w - .5) * .5 : 0), ca = Math.cos(a), sa = Math.sin(a);
+  // carte des mots-clés de l'accueil : un embedding à plat (embedding.js), fixe, qu'on découvre autour de la souris
+  map(ctx, w, h) {
+    const lang = this.state.lang === 'fr' ? 0 : 1, key = w + 'x' + h + lang;
+    if (this._mapKey === key) return this._map;
+    ctx.font = "600 15px 'IBM Plex Mono', monospace";
+    const pts = EMB.map((e) => ({ word: e[lang], nb: e[4], x: w * (.5 + e[2] * .45), y: h * (.53 + e[3] * .42), bw: ctx.measureText(e[lang]).width / 2 + 12, bh: 14 }));
+    // on écarte les mots qui se chevauchent, en les déplaçant le moins possible
+    for (let pass = 0; pass < 80; pass++) for (let i = 0; i < pts.length; i++) for (let k = i + 1; k < pts.length; k++) {
+      const p = pts[i], q = pts[k], ox = p.bw + q.bw - Math.abs(p.x - q.x), oy = p.bh + q.bh - Math.abs(p.y - q.y);
+      if (ox <= 0 || oy <= 0) continue;
+      if (ox < oy) { const s = (p.x < q.x ? -1 : 1) * ox / 2; p.x += s; q.x -= s; } else { const s = (p.y < q.y ? -1 : 1) * oy / 2; p.y += s; q.y -= s; }
+      for (const o of [p, q]) { o.x = Math.max(o.bw, Math.min(w - o.bw, o.x)); o.y = Math.max(o.bh, Math.min(h - o.bh, o.y)); }
+    }
+    // tant que la police n'est pas chargée, les largeurs sont fausses : on ne garde pas le résultat
+    if (!document.fonts || document.fonts.check("600 15px 'IBM Plex Mono'")) this._mapKey = key;
+    return (this._map = pts);
+  }
+
+  cloud(ctx, w, h, m) {
+    const pts = this.map(ctx, w, h), R = Math.min(330, w * .5), still = this.still();
     const wa = this._wa || (this._wa = new Float32Array(EMB.length));
-    let hover = -1, best = 60;
-    const pts = EMB.slice(0, n).map((e, i) => {
-      const x = e[2] * ca + e[4] * sa, z = e[4] * ca - e[2] * sa, s = 2 / (2 + z * .7);
-      const p = { i, s, x: w / 2 + x * w * .53 * s, y: h / 2 + e[3] * h * .47 * s, word: e[lang], nb: e[5] };
-      const d = Math.hypot(p.x - m.x, p.y - m.y);
-      if (wa[i] > .15 && d < best) { best = d; hover = i; }
-      return p;
+    pts.forEach((p, i) => {
+      // pleine intensité près du curseur, fondu jusqu'au bord du cercle
+      const goal = Math.max(0, Math.min(1, (R - Math.hypot(p.x - m.x, p.y - m.y)) / (R * .55)));
+      wa[i] = still ? goal : wa[i] + (goal - wa[i]) * .16;
     });
-    const lit = hover < 0 ? [] : [hover, ...EMB[hover][5]], boxes = [];
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    // les plus proches d'abord : un mot qui en recouvrirait un autre s'efface au lieu de s'y superposer
-    for (const p of [...pts].sort((u, v) => lit.includes(v.i) - lit.includes(u.i) || v.s - u.s)) {
-      const cycle = 1000 + (p.i * 137) % 600, u = ((t + p.i * 7919) % cycle) / cycle;
-      let goal = lit.includes(p.i) ? 1 : u < .7 ? Math.min(1, 2.2 * Math.sin(Math.PI * u / .7)) : 0;
-      p.size = Math.round(Math.max(11, Math.min(26, 15 * p.s * p.s)));
-      p.font = `600 ${p.size}px 'IBM Plex Mono', monospace`; ctx.font = p.font;
-      const bw = ctx.measureText(p.word).width / 2 + 10, bh = p.size / 2 + 5;
-      if (goal && boxes.some(([x, y, ww, hh]) => Math.abs(x - p.x) < ww + bw && Math.abs(y - p.y) < hh + bh)) goal = 0;
-      else if (goal) boxes.push([p.x, p.y, bw, bh]);
-      wa[p.i] = still ? goal : wa[p.i] + (goal - wa[p.i]) * .09;
-    }
-    ctx.lineWidth = 1;
-    for (const p of pts) for (const j of p.nb.slice(0, 2)) {
-      const q = pts[j], k = q ? Math.min(wa[p.i], wa[j]) : 0;
+    const { glow, links, charge, at } = this.signals(pts, m, still);
+    const now = this._last, shown = (i) => Math.max(wa[i] * .6, Math.min(1, glow[i]), i === at ? charge : 0);
+    // la grille laisse la place aux mots visibles (lu à l'image suivante)
+    this._holes = pts.map((p, i) => [p.x, p.y, p.bw, p.bh, Math.max(wa[i], glow[i])]).filter((b) => b[4] > .03);
+    // liens courbes : le même arc dans les deux sens
+    const arc = (i, k) => {
+      const a = pts[i], b = pts[k], s = i < k ? .13 : -.13;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.quadraticCurveTo((a.x + b.x) / 2 - (b.y - a.y) * s, (a.y + b.y) / 2 + (b.x - a.x) * s, b.x, b.y); ctx.stroke();
+    };
+    ctx.lineWidth = 1; ctx.strokeStyle = '#2A1B4A';
+    pts.forEach((p, i) => { for (const n of p.nb.slice(0, 2)) {
+      const k = Math.min(wa[i], wa[n]);
       if (k < .05) continue;
-      const on = p.i === hover || j === hover;
-      ctx.strokeStyle = on ? '#D63A1C' : '#2A1B4A'; ctx.globalAlpha = k * (on ? .6 : .1);
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-    }
-    for (const p of pts) {
-      if (wa[p.i] < .03) continue;
-      const on = lit.includes(p.i);
-      ctx.font = p.font; ctx.fillStyle = on ? '#D63A1C' : '#2A1B4A';
-      ctx.globalAlpha = wa[p.i] * (on ? .95 : Math.max(.18, Math.min(.54, .34 + (p.s - 1) * .7)));
-      ctx.fillText(p.word, p.x, p.y);
-    }
+      ctx.globalAlpha = k * .055; arc(i, n);
+    } });
+    // le lien vers un voisin s'éclaire brièvement quand l'onde l'atteint
+    ctx.strokeStyle = '#D63A1C';
+    for (const l of links) { ctx.globalAlpha = l.power === 1 ? .34 * (l.hold || 0) : .2 * l.power * Math.exp(-(now - l.lit) / 420); arc(l.from, l.to); }
+    if (at >= 0 && charge > 0) this.charging(ctx, pts[at], charge);
+    this.discharge(ctx, now);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    pts.forEach((p, i) => {
+      if (shown(i) < .03) return;
+      // à l'arrivée de l'onde le mot bondit comme un ressort, rougit, puis se pose ; il flotte sur la surface
+      const age = now - this._hit[i].at, spring = age < 900 ? Math.exp(-age / 190) * Math.sin(age / 62) * this._hit[i].power : 0;
+      const loading = i === at ? charge : 0, k = Math.min(1, Math.max(glow[i] * 1.25, loading)), mix = (a, b) => Math.round(a + (b - a) * k);
+      const [ox, oy] = this.swell(p.x, p.y);
+      ctx.fillStyle = `rgb(${mix(42, 214)},${mix(27, 58)},${mix(74, 28)})`;
+      ctx.font = `600 ${(15 * (1 + .25 * spring + .08 * loading)).toFixed(1)}px 'IBM Plex Mono', monospace`;
+      ctx.globalAlpha = shown(i); ctx.fillText(p.word, p.x + ox * .3, p.y + oy * .3);
+    });
     ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
   }
 
+  // montée en charge : lueur qui enfle, étincelles aspirées de plus en plus vite, couronne qui se remplit cran par cran,
+  // deux arcs qui tournent en accélérant. c va de 0 à 1.
+  charging(ctx, p, c) {
+    const still = this.still(), rx = p.bw + 10, ry = p.bh + 14, t = this._spin || 0, TAU = 6.2832;
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rx + 16 + 34 * c);
+    glow.addColorStop(0, `rgba(255,244,214,${.95 * c})`); glow.addColorStop(.4, `rgba(255,184,62,${.6 * c * c})`); glow.addColorStop(1, 'rgba(214,58,28,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, rx + 16 + 34 * c, 0, TAU); ctx.fill();
+    ctx.lineCap = 'round';
+    if (!still) for (let i = 0; i < 14; i++) {
+      // chaque étincelle tombe vers le mot en accélérant, puis repart du bord
+      const q = (t * .34 + i * .618) % 1, a = i * 2.39996, fall = q * q, far = 2.6 - 1.6 * fall;
+      const tail = far + (.1 + .5 * c) * q;
+      ctx.strokeStyle = i % 3 ? '#F0701F' : '#FFB03A'; ctx.lineWidth = .8 + 1.6 * q * c; ctx.globalAlpha = Math.min(1, c * 1.6) * q;
+      ctx.beginPath(); ctx.moveTo(p.x + Math.cos(a) * rx * far, p.y + Math.sin(a) * ry * far * 1.25);
+      ctx.lineTo(p.x + Math.cos(a) * rx * tail, p.y + Math.sin(a) * ry * tail * 1.25); ctx.stroke();
+    }
+    const N = 28, lit = Math.floor(c * N);
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + i / N * TAU, on = i < lit;
+      ctx.strokeStyle = on ? (i > N * .72 ? '#D63A1C' : '#F0701F') : '#2A1B4A'; ctx.lineWidth = on ? 2.6 : 1; ctx.globalAlpha = on ? .95 : .16 * Math.min(1, c * 5);
+      ctx.beginPath(); ctx.moveTo(p.x + Math.cos(a) * rx, p.y + Math.sin(a) * ry); ctx.lineTo(p.x + Math.cos(a) * (rx + (on ? 8 : 4)), p.y + Math.sin(a) * (ry + (on ? 8 : 4))); ctx.stroke();
+    }
+    ctx.strokeStyle = '#D63A1C'; ctx.lineWidth = 1.2 + 1.2 * c; ctx.globalAlpha = .75 * c;
+    for (const [dir, gap] of [[1, 14], [-1.4, 21]]) for (let k = 0; k < 3; k++) {
+      const a = t * dir + k * TAU / 3;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rx + gap, ry + gap, 0, a, a + .35 + .8 * c); ctx.stroke();
+    }
+    ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
+  }
+  // la décharge : un éclair bref et un anneau qui s'ouvre, puis l'onde prend le relais dans la grille
+  discharge(ctx, now) {
+    const b = this._burst, age = b ? (now - b.at) / 420 : 1;
+    if (age >= 1) return;
+    const e = 1 - (1 - age) ** 3, r = 24 + 76 * e, fade = (1 - age) ** 2;
+    const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+    g.addColorStop(0, `rgba(255,255,255,${fade})`); g.addColorStop(.35, `rgba(255,190,70,${.8 * fade})`); g.addColorStop(1, 'rgba(214,58,28,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 6.29); ctx.fill();
+    ctx.globalAlpha = fade; ctx.strokeStyle = '#F0701F'; ctx.lineWidth = 3 * (1 - age) + .5; ctx.beginPath(); ctx.arc(b.x, b.y, r * 1.15, 0, 6.29); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+
+  // une seconde sur un mot : ses liens et ses voisins s'allument. Clic droit : 1,3 s de charge, puis l'onde. : le mot se charge (la grille se tend vers lui), puis lâche une onde dans la grille.
+  // Ses voisins s'allument quand l'onde les atteint et la relaient, plus faible. Un simple passage ne déclenche rien.
+  signals(pts, m, still) {
+    const now = performance.now(), dt = Math.min(100, now - (this._last || now)); this._last = now;
+    const n = EMB.length, glow = this._glow || (this._glow = new Float32Array(n));
+    this._hit || (this._hit = EMB.map(() => ({ at: -1e9, power: 0 })));
+    for (let i = 0; i < n; i++) glow[i] *= Math.exp(-dt / 620);
+    const light = (i, power) => { glow[i] = Math.max(glow[i], power); this._hit[i] = { at: now, power: still ? 0 : power }; };
+    const over = pts.findIndex((p) => Math.abs(p.x - m.x) < p.bw + 4 && Math.abs(p.y - m.y) < p.bh + 4);
+    let c = this._charge || 0, at = this._at ?? -1, links = this._links || [];
+    // une seconde sur le mot : les liens et les voisins apparaissent
+    if (over !== this._dwell) { this._dwell = over; this._since = now; this._shown = -1; }
+    if (over >= 0 && this._shown !== over && now - this._since >= 1000) {
+      this._shown = over;
+      links = links.filter((l) => !(l.lit && l.from === over && l.power === 1));
+      for (const to of pts[over].nb) links.push({ from: over, to, power: 1, lit: now, kept: now });
+    }
+    // clic droit : la charge démarre et va jusqu'au bout
+    if (this._blast >= 0) { at = this._blast; c = .001; this._blast = -1; }
+    if (c > 0) c += dt / 1300;
+    this._spin = (this._spin || 0) + dt / 1000 * (.5 + 2.6 * c * c);
+    const reach = (from, power, seen) => {
+      for (const to of pts[from].nb) if (!seen.has(to)) {
+        seen.add(to);
+        // l'onde parcourt 300 px/s : c'est la distance qui fixe l'heure d'arrivée
+        links.push({ from, to, power, seen, due: now + (still ? 0 : Math.hypot(pts[to].x - pts[from].x, pts[to].y - pts[from].y) / .3), lit: 0 });
+      }
+    };
+    if (c >= 1) {
+      c = 0; light(at, 1);
+      if (!still) { this.kick(pts[at].x, pts[at].y, 1); this._burst = { x: pts[at].x, y: pts[at].y, at: now }; }
+      reach(at, 1, new Set([at]));
+    }
+    for (const l of [...links]) if (!l.lit && now >= l.due) {
+      l.lit = l.kept = now; light(l.to, l.power);
+      if (l.power === 1) { if (!still) this.kick(pts[l.to].x, pts[l.to].y, .3); reach(l.to, .5, l.seen); }
+    }
+    if (over >= 0 && over === this._shown) glow[over] = 1;
+    for (const l of links) if (l.lit && l.power === 1) {
+      if (l.from === over) l.kept = now;
+      l.hold = Math.min(1, .15 + (now - l.lit) / 350) * Math.max(0, 1 - (now - l.kept) / 2500);
+      glow[l.to] = Math.max(glow[l.to], l.hold);
+    }
+    this._charge = c; this._at = at;
+    this._links = links = links.filter((l) => !l.lit || now - l.lit < 1400 || l.hold > 0);
+    this._tension = { x: at >= 0 ? pts[at].x : 0, y: at >= 0 ? pts[at].y : 0, k: c };
+    return { glow, links: links.filter((l) => l.lit), charge: this._tension.k, at };
+  }
+
+  // la structure sous les mots : la grille de points est une membrane, résolue par l'équation des ondes (pas de 50 ms, 300 px/s, interpolé à l'affichage)
+  sim(w, h) {
+    const cols = Math.ceil(w / 30) + 1, rows = Math.ceil(h / 30) + 1, now = performance.now();
+    let s = this._sim;
+    if (!s || s.cols !== cols || s.rows !== rows) s = this._sim = { cols, rows, u: new Float32Array(cols * rows), v: new Float32Array(cols * rows), p: new Float32Array(cols * rows), d: new Float32Array(cols * rows), acc: 0, last: now, live: 0 };
+    s.acc += Math.min(100, now - s.last); s.last = now;
+    const { u, v } = s;
+    for (; s.acc >= 50; s.acc -= 50) {
+      if (!s.live) continue;
+      s.p.set(u);
+      for (let y = 1; y < rows - 1; y++) for (let k = y * cols + 1, end = k + cols - 2; k < end; k++) v[k] = (v[k] + .25 * (u[k - 1] + u[k + 1] + u[k - cols] + u[k + cols] - 4 * u[k])) * .985;
+      for (let k = 0; k < u.length; k++) u[k] = (u[k] + v[k]) * .995;
+      if (!--s.live) { u.fill(0); v.fill(0); s.p.fill(0); }
+    }
+    for (let k = 0, f = s.acc / 50; k < u.length; k++) s.d[k] = s.p[k] + (u[k] - s.p[k]) * f;
+  }
+  kick(x, y, a) {
+    const s = this._sim;
+    if (!s) return;
+    const i = (x - 16) / 30, j = (y - 16) / 30;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const cx = Math.round(i) + dx, cy = Math.round(j) + dy;
+      if (cx > 0 && cy > 0 && cx < s.cols - 1 && cy < s.rows - 1) { const k = cy * s.cols + cx, g = a * Math.exp(-((cx - i) ** 2 + (cy - j) ** 2) / 2.5); s.u[k] += g; s.p[k] += g; }
+    }
+    s.live = 170;
+  }
+  // pente de la surface à un point : déplacement apparent, en pixels
+  swell(x, y) {
+    const s = this._sim;
+    if (!s || !s.live) return [0, 0, 0];
+    const i = Math.round((x - 16) / 30), j = Math.round((y - 16) / 30);
+    if (i < 1 || j < 1 || i >= s.cols - 1 || j >= s.rows - 1) return [0, 0, 0];
+    const k = j * s.cols + i, cap = (v) => Math.max(-5, Math.min(5, v * 40));
+    return [cap(s.d[k + 1] - s.d[k - 1]), cap(s.d[k + s.cols] - s.d[k - s.cols]), s.d[k]];
+  }
+
+  // mot-clé visible sous le pointeur (-1 sinon) ; le texte, les boutons et la photo gardent la priorité
+  wordAt(e) {
+    const el = this.layers.grid;
+    if (!el || !this._map || !this._wa || (e.target.closest && e.target.closest('a, button, h1, h1 + p, header, .portrait, .rail'))) return -1;
+    const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    return this._map.findIndex((p, i) => this._wa[i] > .3 && Math.abs(p.x - x) < p.bw && Math.abs(p.y - y) < p.bh);
+  }
+
   calm(kind, el, ctx, w, h, r) {
-    const k = { grid: .9, grid3: .9, grid2: .9, cfd: .78, net: .8, pcb: .9, matrix: .88, nbody: .5, terrain: .8 }[kind];
+    const k = { grid: .8, grid3: .9, grid2: .9, cfd: .78, net: .8, pcb: .9, matrix: .88, nbody: .5, terrain: .8 }[kind];
     if (!k) return;
     const bg = { grid: '255,246,241', grid3: '255,246,241', grid2: '255,246,241', cfd: '10,15,28', net: '241,236,255', pcb: '8,20,26', matrix: '26,20,16', nbody: '7,10,22', terrain: '255,237,224' }[kind];
     const sec = el.parentElement, boxes = [];
@@ -651,6 +801,7 @@ void main(){
       let b = e.getBoundingClientRect(); if (/^(H2|P)$/.test(e.tagName)) { const rg = document.createRange(); rg.selectNodeContents(e); b = rg.getBoundingClientRect(); } if (!b.width) continue;
       boxes.push([b.left - r.left, b.top - r.top, b.width, b.height].map((v) => Math.round(v / 32) * 32));   // pas de 32 px : le masque ne se recalcule pas à chaque lettre tapée
     }
+    el._text = boxes;
     const key = w + 'x' + h + ':' + boxes.join('|');
     if (el._calmKey !== key) {
       el._calmKey = key;
@@ -668,15 +819,28 @@ void main(){
     const bg = { grid: '#FFF6F1', grid2: '#FFF6F1', grid3: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' }[kind];
     ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(0, view[0], w, view[1] - view[0]);
     if (kind.startsWith('grid')) {
+      if (kind === 'grid') this.sim(w, h);
       for (let y = 16 + Math.floor(view[0] / 30) * 30; y < view[1]; y += 30) for (let x = 16; x < w; x += 30) {
         const dx = x - m.x, dy = y - m.y, d = Math.hypot(dx, dy), near = Math.max(0, 1 - d / 210);
         const wave = Math.sin(x * .011 + y * .017 - t * .03);
-        const push = near * near * 26, px = x + (d ? dx / d * push : 0), py = y + (d ? dy / d * push : 0) + wave * 3;
-        ctx.fillStyle = near > .05 ? (near > .55 ? '#D63A1C' : '#FF9A62') : '#2A1B4A';
-        ctx.globalAlpha = near > .05 ? .3 + near * .5 : .09 + (wave + 1) * .045;
-        ctx.beginPath(); ctx.arc(px, py, 1.6 + near * 3.6, 0, 6.29); ctx.fill();
+        const tn = kind === 'grid' && this._tension, load = tn ? tn.k : 0;
+        const soft = kind === 'grid' ? .45 * (1 - load) : 1, push = near * near * 9 * soft;
+        let px = x + (d ? dx / d * push : 0), py = y + (d ? dy / d * push : 0) + wave * 3, hit = 0;
+        if (kind === 'grid') {
+          const [ox, oy, u] = this.swell(x, y);
+          px += ox; py += oy; hit = Math.min(1, Math.abs(u) * 7);
+          // pendant la charge, les points voisins sont attirés vers le mot
+          if (load) {
+            const tx = tn.x - x, ty = tn.y - y, td = Math.hypot(tx, ty), f = Math.max(0, 1 - td / 150);
+            if (f && td) { const pull = Math.min(td * .5, f * load * load * 12); px += tx / td * pull; py += ty / td * pull; hit = Math.max(hit, f * load); }
+          }
+        }
+        ctx.fillStyle = hit > .08 ? '#F0701F' : near > .05 ? (near > .55 ? '#D63A1C' : '#FF9A62') : '#2A1B4A';
+        ctx.globalAlpha = Math.max(near > .05 ? (.3 + near * .5) * soft : .09 + (wave + 1) * .045, hit * .65);
+        if (kind === 'grid') for (const [hx, hy, hw, hh, a] of this._holes || []) if (Math.abs(px - hx) < hw && Math.abs(py - hy) < hh) { ctx.globalAlpha *= 1 - .95 * a; break; }
+        ctx.beginPath(); ctx.arc(px, py, 1.6 + near * 2 * soft + hit * 1.6, 0, 6.29); ctx.fill();
       }
-      if (kind === 'grid') this.cloud(ctx, w, h, m, t);
+      if (kind === 'grid') this.cloud(ctx, w, h, m);
     } else if (kind === 'cfd') {
       this.flow(ctx, w, h, m, view);
       // l'écoulement s'efface avant le moteur : le moteur n'est jamais traversé
@@ -706,6 +870,8 @@ void main(){
     } else if (kind === 'nbody') {
       this.hole(ctx, w, h, view, m);
       this.galaxy(ctx, w, h, m, view, el);
+      // voile de la couleur du fond : la galaxie et le trou noir restent derrière le texte
+      ctx.globalAlpha = .5; ctx.fillStyle = this.BG.nbody; ctx.fillRect(0, view[0], w, view[1] - view[0]); ctx.globalAlpha = 1;
     } else if (kind === 'net') {
       this.landscape(ctx, w, h, m, view);
     } else if (kind === 'pcb') {
@@ -755,13 +921,16 @@ void main(){
   }
   componentDidMount() {
     this.t = 1; this.mx = -9999; this.my = -9999;
-    this.onMove = (e) => { this.mx = e.clientX; this.my = e.clientY; };
+    this.onMove = (e) => {
+      this.mx = e.clientX; this.my = e.clientY;
+      document.documentElement.style.cursor = this.wordAt(e) >= 0 ? 'pointer' : '';
+    };
     window.addEventListener('pointermove', this.onMove);
     let last = 0, prev = 0, slow = 0; const loop = (now) => {
       const fast = this.layers.cfd && this.visible(this.layers.cfd);
       if (fast && prev) { slow = now - prev > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 25 && (this.quality || 1) > .5) { this.quality = (this.quality || 1) * .8; slow = 0; } }
       prev = now;
-      if (now - last > (fast ? 14 : 30)) { last = now; this.frame(); } this.raf = requestAnimationFrame(loop); };
+      if (now - last > (fast || this.signalling() ? 14 : 30)) { last = now; this.frame(); } this.raf = requestAnimationFrame(loop); };
     loop(100);
     this.type();
     // réserve la hauteur du mot le plus long à la largeur courante
@@ -784,12 +953,15 @@ void main(){
     slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span></span><i></i>'; b.onclick = () => this.show(i); rail.append(b); });
     const all = this.all = document.createElement('a'); all.href = 'projets.html'; rail.append(all);
     const offer = this.offer = document.createElement('a'); offer.href = 'offre.html'; rail.append(offer);
+    const lang = this.langBtn = document.createElement('button'); lang.type = 'button'; lang.className = 'lang'; lang.onclick = () => this.swapLang(); rail.append(lang);
     document.body.append(rail);
     this.cur = 0; this.on = 0;
 
     let queued = false;
     this.onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; this.update(); }); } };
     this.onClick = (e) => {
+      const word = this.wordAt(e);
+      if (word >= 0) { location.href = 'projets.html?k=' + encodeURIComponent(EMB[word][5]); return; }
       const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
       const i = slides.findIndex((s) => '#' + s.id === a.getAttribute('href')); if (i < 0) return;
       e.preventDefault(); this.show(i);
@@ -799,6 +971,9 @@ void main(){
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onResize);
     window.addEventListener('click', this.onClick);
+    // ailleurs que sur un mot, le clic droit garde le menu du navigateur
+    this.onMenu = (e) => { const i = this.wordAt(e); if (i >= 0) { e.preventDefault(); this._blast = i; } };
+    window.addEventListener('contextmenu', this.onMenu);
     window.addEventListener('hashchange', this.onHash);
     this.sizes = new ResizeObserver(this.onResize); this.cds.forEach((s) => this.sizes.observe(s.querySelector('.scroll > div')));
     this.fit();
@@ -850,6 +1025,7 @@ void main(){
       history.replaceState(null, '', cur ? '#' + slides[cur].id : location.pathname + location.search);
     }
   }
+  swapLang() { this.setState({ lang: this.state.lang === 'fr' ? 'en' : 'fr', n: 0, i: 0, back: false, prev: {} }); }
   mark() {
     const t = DATA[this.state.lang], fr = this.state.lang === 'fr';
     const names = [fr ? 'Accueil' : 'Home', t.path, t.n_aero, t.n_ai, t.n_emb, t.n_sys, t.n_hpc, t.n_gfx, 'Contact'];
@@ -860,6 +1036,7 @@ void main(){
     });
     this.all.textContent = fr ? 'Tous les projets' : 'All projects';
     this.offer.textContent = fr ? 'Tester une offre' : 'Match an offer';
+    this.langBtn.textContent = fr ? 'EN' : 'FR'; this.langBtn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
     this.rail.style.color = getComputedStyle(this.slides[this.cur]).color;
     this.railLang = this.state.lang;
   }
@@ -881,15 +1058,15 @@ void main(){
     cancelAnimationFrame(this.raf); clearTimeout(this.timer);
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('resize', this.fitWord); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearTimeout(this.fading);
-    window.removeEventListener('click', this.onClick); window.removeEventListener('hashchange', this.onHash); this.sizes && this.sizes.disconnect();
+    window.removeEventListener('click', this.onClick); window.removeEventListener('contextmenu', this.onMenu); window.removeEventListener('hashchange', this.onHash); this.sizes && this.sizes.disconnect();
   }
   renderVals() {
     const s = this.state, t = DATA[s.lang];
     const word = t.words[s.i % t.words.length];
     const v = {
       t, word: this.still() ? word : word.slice(0, s.n), typeRef: this.typeRef,
-      langLabel: s.lang === 'fr' ? 'English' : 'Français', offerLabel: s.lang === 'fr' ? 'Tester une offre' : 'Match an offer', cvHref: s.lang === 'fr' ? 'assets/cv_fr.pdf' : 'assets/resume_systems.pdf',
-      swap: () => this.setState({ lang: s.lang === 'fr' ? 'en' : 'fr', n: 0, i: 0, back: false, prev: {} }),
+      langLabel: s.lang === 'fr' ? 'English' : 'Français', offerLabel: s.lang === 'fr' ? 'Tester une offre' : 'Match an offer', relatedLabel: s.lang === 'fr' ? 'Voir les projets' : 'See projects', cvHref: s.lang === 'fr' ? 'assets/cv_fr.pdf' : 'assets/resume_systems.pdf',
+      swap: () => this.swapLang(),
       pauseLabel: s.paused ? t.play : t.pause, togglePause: () => this.setState({ paused: !s.paused }),
     };
     for (const k of ['grid', 'grid3', 'cfd', 'net', 'pcb', 'matrix', 'nbody', 'terrain', 'grid2']) v['l_' + k] = this.ref('l' + k, (el) => { if (el) this.layers[k] = el; });

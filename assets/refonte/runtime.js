@@ -30,8 +30,11 @@ addEventListener('DOMContentLoaded', () => {
         e ? parent.replaceChild(fresh, e) : parent.append(fresh); e = fresh;
       }
       if ('text' in v) { if (e.nodeValue !== v.text) e.nodeValue = v.text; return; }
-      const old = e.__a || {}; for (const [k, val] of Object.entries(v.attrs)) if (old[k] !== val) e.setAttribute(k, val); e.__a = v.attrs;
-      for (const [k, f] of Object.entries(v.on)) e['on' + k] = f;
+      // un élément réutilisé à une autre place perd les attributs et les gestes de son ancien rôle
+      const old = e.__a || {}; for (const k of Object.keys(old)) if (!(k in v.attrs)) e.removeAttribute(k);
+      for (const [k, val] of Object.entries(v.attrs)) if (old[k] !== val) e.setAttribute(k, val); e.__a = v.attrs;
+      for (const k of Object.keys(e.__on || {})) if (!(k in v.on)) e['on' + k] = null;
+      for (const [k, f] of Object.entries(v.on)) e['on' + k] = f; e.__on = v.on;
       if (v.kids.length || e.__k) patch(e, v.kids); e.__k = v.kids.length;
       if ('value' in v.attrs && e.value !== v.attrs.value) e.value = v.attrs.value;   // champs et listes
       if (v.ref) v.ref(e);

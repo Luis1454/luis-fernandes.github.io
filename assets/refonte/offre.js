@@ -168,7 +168,7 @@ function render() {
   const t = T[lang];
   $('#files').replaceChildren(...files.map((f, i) => el('li', { className: f.state === 'ok' || f.state === 'reading' ? '' : 'bad' },
     f.state === 'ok' ? f.name : `${f.name} : ${t[f.state]}`,
-    el('button', { type: 'button', textContent: '×', ariaLabel: `${t.remove} ${f.name}`, onclick: () => { files.splice(i, 1); render(); } }))));
+    el('button', { type: 'button', innerHTML: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>', ariaLabel: `${t.remove} ${f.name}`, onclick: () => { files.splice(i, 1); render(); } }))));
   const text = [...files.map((f) => f.text), $('#text').value].join('\n').trim();
   const out = $('#result');
   if (!text) return out.replaceChildren();
