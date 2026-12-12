@@ -35,18 +35,18 @@ class Component extends DCLogic {
     });
   }
 
-  BG = { grid: '#FFF6F1', grid2: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' };
-  visible(el) { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+  BG = { grid: '#FFF6F1', grid2: '#FFF6F1', grid3: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' };
+  visible(el) { const s = el.closest('section'); if (!s || !s.classList.contains('live')) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   frame() {
     const still = this.still(), t = this.t += 2;
     for (const [kind, el] of Object.entries(this.layers)) {
-      if (!this.visible(el)) continue;
+      if (!this.visible(el) || (el.parentElement.dataset.frozen && el._w)) continue;   // section recouverte : décor figé
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) continue;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       if (el._w !== w || el._h !== h || el._dpr !== dpr) { el._w = w; el._h = h; el._dpr = dpr; el.width = Math.round(w * dpr); el.height = Math.round(h * dpr); el._s = null; el._base = null; }
       el.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-      const r = el.getBoundingClientRect(), ctx = el.getContext('2d'), v0 = Math.max(0, -r.top - 40), v1 = Math.min(h, window.innerHeight - r.top + 40);
+      const r = el.getBoundingClientRect(), ctx = el.getContext('2d'), v0 = Math.max(0, -r.top - 220), v1 = Math.min(h, window.innerHeight - r.top + 220);
       // seule la bande visible est redessinée
       ctx.save(); ctx.beginPath(); ctx.rect(0, v0, w, v1 - v0); ctx.clip();
       // parallaxe : le fond défile plus lentement que le contenu
@@ -56,7 +56,6 @@ class Component extends DCLogic {
       this.draw(kind, el, ctx, w, h, still ? 0 : t, { x: this.mx - r.left, y: this.my - r.top - off }, [v0 - off, v1 - off]);
       ctx.restore();
       this.calm(kind, el, ctx, w, h, r);
-      this.seams(kind, ctx, w, h);
       ctx.restore();
     }
     for (const el of this.titles) {
@@ -67,6 +66,7 @@ class Component extends DCLogic {
       const txt = cmd.slice(0, Math.floor(el._n));
       if (el.textContent !== txt) el.textContent = txt;
     }
+    if (this.rail && this.railLang !== this.state.lang) this.mark();
     const now = performance.now(), dt = Math.min(80, now - (this.last || now)); this.last = now;
     for (const [kind, el] of Object.entries(this.stages)) {
       if (!this.visible(el)) continue;
@@ -216,7 +216,7 @@ void main(){
   engine(ctx, w, h, m, fr) {
     const r = this.gl('engine', this.quad(), this.engineShader());
     if (!r) return;
-    const bh = Math.min(350, Math.max(230, w * .3)), y0 = h - bh - 230, res = .74 * (this.quality || 1);
+    const bh = Math.min(350, Math.max(230, w * .3), Math.max(230, h * .3)), y0 = h - bh - 10, res = .74 * (this.quality || 1);
     const time = this.still() ? 2 : performance.now() / 1000;
     // rendu 3D une image sur deux, conservé dans un cache 2D (le mouvement est lent, l'œil ne le voit pas)
     const f = this._ef || (this._ef = document.createElement('canvas')), fx = f.getContext('2d');
@@ -245,15 +245,17 @@ void main(){
     const fh = fx.createLinearGradient(0, 0, f.width, 0); fh.addColorStop(0, 'rgba(0,0,0,0)'); fh.addColorStop(.1, '#000'); fh.addColorStop(.88, '#000'); fh.addColorStop(1, 'rgba(0,0,0,0)');
     fx.fillStyle = fh; fx.fillRect(0, 0, f.width, f.height); fx.globalCompositeOperation = 'source-over';
     }
-    ctx.globalAlpha = .5; ctx.drawImage(f, 0, y0, w, bh);
+    // écran bas : le moteur passe à droite, sous les miniatures, pour ne pas glisser derrière le texte
+    const dx = window.innerHeight < 900 && w > 900 ? Math.round(w * .36) : 0;
+    ctx.globalAlpha = .5; ctx.drawImage(f, dx, y0, w, bh);
     // voile d’atmosphère et poussières floues au premier plan du fond
-    const haze = ctx.createRadialGradient(w * .34, y0 + bh * .5, bh * .15, w * .34, y0 + bh * .5, w * .62);
+    const haze = ctx.createRadialGradient(dx + w * .34, y0 + bh * .5, bh * .15, dx + w * .34, y0 + bh * .5, w * .62);
     haze.addColorStop(0, 'rgba(40,66,130,.10)'); haze.addColorStop(1, 'rgba(40,66,130,0)');
     ctx.globalAlpha = 1; ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 26; i++) { const x = (i * 197.3 + time * (6 + i % 5 * 3)) % (w + 60) - 30, y = y0 + (i * 89.7) % bh, rr = 1.5 + (i % 4) * 1.6; ctx.globalAlpha = .05 + (i % 3) * .025; ctx.fillStyle = '#AFC4FF'; ctx.beginPath(); ctx.arc(x, y + Math.sin(time * .4 + i) * 8, rr, 0, 6.29); ctx.fill(); }
     const names = fr ? ['tuyère en cloche', 'aerospike', 'détonation rotative'] : ['bell nozzle', 'aerospike', 'rotating detonation'];
     ctx.font = '13px "IBM Plex Mono", monospace'; ctx.fillStyle = '#9FB2D6'; ctx.textAlign = 'left';
-    const lx = Math.max(24, w * .34 - unit * 2.2), ly = y0 + bh - 46;
+    const lx = dx + Math.max(24, w * .34 - unit * 2.2), ly = y0 + bh - 46;
     ctx.globalAlpha = .45 * (e < .5 ? 1 - e * 2 : e * 2 - 1); ctx.fillText(names[(k + (e < .5 ? 0 : 1)) % 3], lx, ly);
     ctx.globalAlpha = .2; for (let i = 0; i < 3; i++) ctx.fillRect(lx + i * 26, ly + 10, 20, 2);
     ctx.globalAlpha = .5; ctx.fillRect(lx + (k % 3) * 26 + e * 26 * (k % 3 === 2 ? -2 : 1), ly + 10, 20, 2);
@@ -333,11 +335,11 @@ void main(){
 
   // trou noir : ombre, anneau de photons, disque d'accrétion vu presque par la tranche et son image courbée
   hole(ctx, w, h, view, m) {
-    const R = Math.min(112, Math.max(48, w * .075)), W = R * 11, H = R * 6.5;
+    const R = Math.min(100, Math.max(44, Math.min(w * .06, h * .09))), W = R * 11, H = R * 6.5;
     // parallaxe : c'est la caméra qui tourne autour du trou noir quand la souris bouge
     const on = m && m.x > -999, ux = on ? Math.max(-1, Math.min(1, m.x / w * 2 - 1)) : 0, uy = on ? Math.max(-1, Math.min(1, (m.y - view[0]) / Math.max(1, view[1] - view[0]) * 2 - 1)) : 0;
     this._hu = (this._hu || 0) + (ux - (this._hu || 0)) * .05; this._hv = (this._hv || 0) + (uy - (this._hv || 0)) * .05;
-    const cx = w * .5 - this._hu * 26, cy = 500 - this._hv * 14;
+    const cx = w * .73 - this._hu * 26, cy = h * .19 - this._hv * 14;
     if (view[0] > cy + H) return;
     const r = this.gl('hole', this.quad(), `uniform vec2 res; uniform float R, time, roll, az, elv; out vec4 frag;
 float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -518,7 +520,7 @@ void main(){
     const jk = this.joukowski(), now = this.still() ? 0 : performance.now() / 1000;
     const y0 = Math.floor(view[0]), vh = Math.ceil(view[1] - view[0]); if (vh < 4) return;
     const sc = Math.min(62, Math.max(40, w * .045)), on = m.x > -999 && m.y > view[0] && m.y < view[1];
-    const ax = w * .78, ay = 370;
+    const ax = w * .82, ay = Math.min(370, h * .13);
     const r = this.gl('flow', this.quad(), `uniform vec2 res, pos; uniform float sc, al, gam; out vec4 frag;
 vec2 cm(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}
 vec2 cd(vec2 a,vec2 b){return vec2(a.x*b.x+a.y*b.y,a.y*b.x-a.x*b.y)/dot(b,b);}
@@ -594,32 +596,13 @@ void main(){
   }
 
   // raccords : en haut, la couleur de la section précédente se fond dans celle-ci ; en bas, l'animation s'éteint sur le fond uni
-  seams(kind, ctx, w, h) {
-    const BG = { grid: [255, 246, 241], cfd: [10, 15, 28], net: [241, 236, 255], pcb: [8, 20, 26], matrix: [26, 20, 16], nbody: [7, 10, 22], terrain: [255, 237, 224], grid2: [255, 246, 241] };
-    const ORDER = ['grid', 'cfd', 'net', 'pcb', 'matrix', 'nbody', 'terrain', 'grid2'], k = ORDER.indexOf(kind);
-    // couleur de la frontière : moyenne en lumière linéaire, pour un passage clair ↔ sombre sans gris sale
-    const lin = (c) => (c / 255) ** 2.2, mid = (a, b) => a.map((c, i) => Math.round(255 * ((lin(c) + lin(b[i])) / 2) ** (1 / 2.2)));
-    const H = Math.min(440, h * .3);
-    const band = (y, hh, from, to, a0, a1) => {
-      const g = ctx.createLinearGradient(0, y, 0, y + hh);
-      for (let i = 0; i <= 24; i++) {
-        const u = i / 24, s = u * u * u * (u * (u * 6 - 15) + 10), c = from.map((v, n) => Math.round(v + (to[n] - v) * s));
-        g.addColorStop(u, `rgba(${c},${(a0 + (a1 - a0) * s).toFixed(3)})`);
-      }
-      ctx.fillStyle = g; ctx.fillRect(0, y, w, hh);
-    };
-    ctx.globalAlpha = 1;
-    if (k > 0) { const m = mid(BG[ORDER[k - 1]], BG[kind]); band(0, H, m, BG[kind], 1, 0); }
-    if (k < ORDER.length - 1) { const m = mid(BG[kind], BG[ORDER[k + 1]]); band(h - H, H, BG[kind], m, 0, 1); }
-  }
-
   // zones calmes : sous les titres et les textes, le fond perd son relief (il ne disparaît pas)
   calm(kind, el, ctx, w, h, r) {
-    const k = { grid: .9, cfd: .78, net: .8, pcb: .9, matrix: .88, nbody: .5, terrain: .8 }[kind];
+    const k = { grid: .9, grid3: .9, grid2: .9, cfd: .78, net: .8, pcb: .9, matrix: .88, nbody: .5, terrain: .8 }[kind];
     if (!k) return;
-    const bg = { grid: '255,246,241', cfd: '10,15,28', net: '241,236,255', pcb: '8,20,26', matrix: '26,20,16', nbody: '7,10,22', terrain: '255,237,224' }[kind];
+    const bg = { grid: '255,246,241', grid3: '255,246,241', grid2: '255,246,241', cfd: '10,15,28', net: '241,236,255', pcb: '8,20,26', matrix: '26,20,16', nbody: '7,10,22', terrain: '255,237,224' }[kind];
     const sec = el.parentElement, boxes = [];
-    for (const e of sec.querySelectorAll('h1, h1 + p, #parcours > div, h2, h2 + p, [data-hold]')) {
+    for (const e of sec.querySelectorAll('h1, h1 + p, [data-cv] > div, h2, h2 + p, [data-hold]')) {
       let b = e.getBoundingClientRect(); if (/^(H2|P)$/.test(e.tagName)) { const rg = document.createRange(); rg.selectNodeContents(e); b = rg.getBoundingClientRect(); } if (!b.width) continue;
       boxes.push([b.left - r.left, b.top - r.top, b.width, b.height].map((v) => Math.round(v / 32) * 32));   // pas de 32 px : le masque ne se recalcule pas à chaque lettre tapée
     }
@@ -637,9 +620,9 @@ void main(){
   }
 
   draw(kind, el, ctx, w, h, t, m, view) {
-    const bg = { grid: '#FFF6F1', grid2: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' }[kind];
+    const bg = { grid: '#FFF6F1', grid2: '#FFF6F1', grid3: '#FFF6F1', cfd: '#0A0F1C', net: '#F1ECFF', pcb: '#08141A', matrix: '#1A1410', nbody: '#070A16', terrain: '#FFEDE0' }[kind];
     ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(0, view[0], w, view[1] - view[0]);
-    if (kind === 'grid' || kind === 'grid2') {
+    if (kind.startsWith('grid')) {
       for (let y = 16 + Math.floor(view[0] / 30) * 30; y < view[1]; y += 30) for (let x = 16; x < w; x += 30) {
         const dx = x - m.x, dy = y - m.y, d = Math.hypot(dx, dy), near = Math.max(0, 1 - d / 210);
         const wave = Math.sin(x * .011 + y * .017 - t * .03);
@@ -651,7 +634,7 @@ void main(){
     } else if (kind === 'cfd') {
       this.flow(ctx, w, h, m, view);
       // l'écoulement s'efface avant le moteur : le moteur n'est jamais traversé
-      const ebh = Math.min(350, Math.max(230, w * .3)), ey = h - ebh - 230, fg = ctx.createLinearGradient(0, ey - 220, 0, ey + ebh * .2);
+      const ebh = Math.min(350, Math.max(230, w * .3), Math.max(230, h * .3)), ey = h - ebh - 10, fg = ctx.createLinearGradient(0, ey - 220, 0, ey + ebh * .2);
       fg.addColorStop(0, 'rgba(10,15,28,0)'); fg.addColorStop(1, 'rgba(10,15,28,1)'); ctx.globalAlpha = 1;
       ctx.fillStyle = fg; ctx.fillRect(0, ey - 220, w, ebh * .2 + 220); ctx.fillStyle = '#0A0F1C'; ctx.fillRect(0, ey + ebh * .2, w, h);
       this.engine(ctx, w, h, m, this.state.lang === 'fr');
@@ -713,6 +696,8 @@ void main(){
 
   type() {
     const step = () => {
+      // le mot n'est tapé que sur l'accueil : ailleurs, aucun rendu inutile
+      if (this.slides && !this.slides[0].classList.contains('live')) { this.timer = setTimeout(step, 250); return; }
       const s = this.state, list = DATA[s.lang].words, word = list[s.i % list.length];
       let wait = 65;
       if (!s.back) { if (s.n < word.length) this.setState({ n: s.n + 1 }); else { this.setState({ back: true }); wait = 1800; } }
@@ -742,42 +727,96 @@ void main(){
       probe.remove(); el.style.minHeight = (hmax + 4) + 'px';
     };
     requestAnimationFrame(this.fitWord); window.addEventListener('resize', this.fitWord);
-    // défilement à la molette : la vitesse chute près du début de chaque section (cloche gaussienne),
-    // puis remonte en douceur ; le rendu suit la cible avec un amorti exponentiel
-    const root = document.querySelector('section') && document.querySelector('section').parentElement;
-    const findScroller = () => { let e = root; while (e && e !== document.body) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 10) return e; e = e.parentElement; }
-      const d = document.scrollingElement; return d && d.scrollHeight > d.clientHeight + 10 ? d : null; };
-    let T = null, raf = 0, sc = null;
-    const anchors = () => { const top = sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top;
-      return [...root.querySelectorAll('section')].filter((s) => s.id !== 'accueil').map((s) => s.getBoundingClientRect().top - top + sc.scrollTop + 200); };
-    const speed = (y, A) => { let f = 1; for (const a of A) { const d = (y - a) / 190; f = Math.min(f, 1 - .88 * Math.exp(-d * d)); } return f; };
-    let ls = null;
-    const step = () => {
-      const y = sc.scrollTop;
-      if (ls !== null && Math.abs(y - ls) > 3) { raf = 0; ls = null; T = null; return; }    // l'utilisateur a pris la main (barre, clavier) : on lâche
-      const d = T - y;
-      if (Math.abs(d) < 1.5) { sc.scrollTop = T; raf = 0; ls = null; return; }
-      sc.scrollTop = y + d * .14; ls = sc.scrollTop;
-      if (Math.abs(ls - y) < .05) { sc.scrollTop = T; raf = 0; ls = null; return; }           // arrondi au pixel : on termine
-      raf = requestAnimationFrame(step);
+    this.initDeck();
+  }
+
+  // défilement libre : chaque section reste en place pendant que la suivante vient la recouvrir
+  initDeck() {
+    const slides = this.slides = [...document.querySelectorAll('#deck section')];
+    const rail = this.rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Sections');
+    slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span></span><i></i>'; b.onclick = () => this.show(i); rail.append(b); });
+    const all = this.all = document.createElement('a'); all.href = 'projets.html'; rail.append(all);
+    document.body.append(rail);
+    this.cur = 0;
+
+    let queued = false;
+    this.onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; this.cover(); }); } };
+    this.onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      const i = slides.findIndex((s) => '#' + s.id === a.getAttribute('href')); if (i < 0) return;
+      e.preventDefault(); this.show(i);
     };
-    this.onWheel = (e) => {
-      if (e.ctrlKey || this.still() || !root || !root.contains(e.target)) return;
-      sc = sc || findScroller(); if (!sc) return;
-      e.preventDefault(); sc.style.scrollBehavior = 'auto';
-      const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? sc.clientHeight : 1), A = anchors();
-      if (T === null || !raf) T = sc.scrollTop;
-      let y = T; const n = Math.max(1, Math.ceil(Math.abs(dy) / 8));
-      for (let k = 0; k < n; k++) y += dy / n * speed(y, A);
-      T = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, y));
-      if (!raf) raf = requestAnimationFrame(step);
-    };
-    window.addEventListener('wheel', this.onWheel, { passive: false, capture: true });
+    this.onHash = () => this.show(Math.max(0, slides.findIndex((s) => '#' + s.id === location.hash)));
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    window.addEventListener('click', this.onClick);
+    window.addEventListener('hashchange', this.onHash);
+    this.sizes = new ResizeObserver(this.onScroll); slides.forEach((s) => this.sizes.observe(s));
+    const start = slides.findIndex((s) => '#' + s.id === location.hash);
+    if (start > 0) scrollTo(0, this.top(start));
+    this.cover(); this.mark();
+  }
+  // position d'une section dans la page (une section collante ne la donne pas elle-même)
+  top(i) {
+    let y = this.slides[0].parentElement.getBoundingClientRect().top + scrollY;
+    for (let k = 0; k < i; k++) y += this.slides[k].offsetHeight + parseFloat(getComputedStyle(this.slides[k]).marginBottom);
+    return y;
+  }
+  cover() {
+    const slides = this.slides, vh = innerHeight;
+    const rects = slides.map((s) => s.getBoundingClientRect());
+    let cur = 0;
+    slides.forEach((s, i) => {
+      const r = rects[i], next = rects[i + 1];
+      // section plus haute que l'écran : elle ne se fige qu'une fois son bas atteint
+      const top = Math.min(0, vh - s.offsetHeight) + 'px'; if (s.style.top !== top) s.style.top = top;
+      const p = next ? Math.max(0, Math.min(1, 1 - next.top / vh)) : 0;
+      s.classList.toggle('live', r.top < vh && r.bottom > 0 && p < 1);
+      if (p > .02) s.dataset.frozen = '1'; else delete s.dataset.frozen;
+      if (r.top <= vh / 2) cur = i;
+      const q = this.still() || p >= 1 ? 0 : p, content = s.querySelector('.scroll'), bg = s.querySelector(':scope > canvas');
+      content.style.transform = q ? `translateY(${(-q * 7).toFixed(2)}vh) scale(${(1 - q * .07).toFixed(4)})` : '';
+      content.style.opacity = q ? (1 - q * .8).toFixed(3) : '';
+      bg.style.opacity = q ? (1 - q * .65).toFixed(3) : '';
+    });
+    // les sections éloignées rendent leur mémoire ; les voisines restent prêtes
+    slides.forEach((s, i) => { if (Math.abs(i - cur) > 1 && s.querySelector(':scope > canvas')._w) this.unload(s); });
+    if (cur !== this.cur) {
+      this.cur = cur; this.mark();
+      history.replaceState(null, '', cur ? '#' + slides[cur].id : location.pathname + location.search);
+    }
+  }
+  mark() {
+    const t = DATA[this.state.lang], fr = this.state.lang === 'fr';
+    const names = [fr ? 'Accueil' : 'Home', t.path, t.n_aero, t.n_ai, t.n_emb, t.n_sys, t.n_hpc, t.n_gfx, 'Contact'];
+    this.slides.forEach((s, i) => {
+      const b = this.rail.children[i];
+      b.firstChild.textContent = names[i] || ''; b.setAttribute('aria-label', names[i] || '');
+      i === this.cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+    });
+    this.all.textContent = fr ? 'Tous les projets' : 'All projects';
+    this.rail.style.color = getComputedStyle(this.slides[this.cur]).color;
+    this.railLang = this.state.lang;
+  }
+  show(i) {
+    if (i < 0 || i >= this.slides.length) return;
+    const smooth = !this.still();
+    // saut lointain : on arrive juste à côté, puis on glisse sur la dernière section
+    if (smooth && Math.abs(i - this.cur) > 1) scrollTo(0, this.top(i > this.cur ? i - 1 : i + 1));
+    scrollTo({ top: this.top(i), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  unload(section) {
+    const c = section.querySelector(':scope > canvas');
+    c.width = c.height = 0; c._w = c._h = 0; c._s = c._base = c._calm = c._calmKey = null;
+    if (section.id === 'aero') this._fc = this._ef = this._tr = null;
+    if (section.id === 'simulation') this._hc = null;
+    for (const r of Object.values(this._gl || {})) if (r) this.size(r, 1, 1);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf); clearTimeout(this.timer);
     window.removeEventListener('pointermove', this.onMove);
-    window.removeEventListener('wheel', this.onWheel, { capture: true }); window.removeEventListener('resize', this.fitWord);
+    window.removeEventListener('resize', this.fitWord); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('click', this.onClick); window.removeEventListener('hashchange', this.onHash); this.sizes && this.sizes.disconnect();
   }
   renderVals() {
     const s = this.state, t = DATA[s.lang];
@@ -788,7 +827,7 @@ void main(){
       swap: () => this.setState({ lang: s.lang === 'fr' ? 'en' : 'fr', n: 0, i: 0, back: false, prev: {} }),
       pauseLabel: s.paused ? t.play : t.pause, togglePause: () => this.setState({ paused: !s.paused }),
     };
-    for (const k of ['grid', 'cfd', 'net', 'pcb', 'matrix', 'nbody', 'terrain', 'grid2']) v['l_' + k] = this.ref('l' + k, (el) => { if (el) this.layers[k] = el; });
+    for (const k of ['grid', 'grid3', 'cfd', 'net', 'pcb', 'matrix', 'nbody', 'terrain', 'grid2']) v['l_' + k] = this.ref('l' + k, (el) => { if (el) this.layers[k] = el; });
     for (const kind of ['aero', 'ai', 'emb', 'sys', 'hpc', 'gfx']) {
       const list = t.lists[kind], at = s.feat[kind];
       v['ref_' + kind] = this.ref('s' + kind, (el) => { if (el) this.initStage(kind, el); });
@@ -796,7 +835,7 @@ void main(){
       v['fwd_' + kind] = () => this.go(kind, this.state.feat[kind] + 1);
       v['st_' + kind] = {
         cur: list[at], prev: s.prev[kind] || '', cols: 'repeat(' + (list.length < 5 ? 2 : 3) + ', minmax(0, 1fr))',
-        thumbs: list.map((p, idx) => ({ ...p, idx, pick: () => { this.go(kind, idx); const el = this.stages[kind]; if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: this.still() ? 'auto' : 'smooth' }); }, on: idx === at, ring: idx === at ? 1 : 0, dim: idx === at ? 1 : .86 })),
+        thumbs: list.map((p, idx) => ({ ...p, idx, pick: () => { this.go(kind, idx); }, on: idx === at, ring: idx === at ? 1 : 0, dim: idx === at ? 1 : .86 })),
       };
     }
     return v;
