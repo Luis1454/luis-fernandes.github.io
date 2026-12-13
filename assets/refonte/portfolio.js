@@ -933,6 +933,8 @@ void main(){
     if (!this.still()) step();
   }
   componentDidMount() {
+    // la base commune ne porte que le français : l'anglais de l'accueil reste celui du fichier
+    projetsDeLaBase.then((ok) => ok && reporterSurAccueil(DATA.fr.lists, D, COPIE) && this.setState({}));
     this.t = 1; this.mx = -9999; this.my = -9999;
     this.onMove = (e) => {
       this.mx = e.clientX; this.my = e.clientY;
