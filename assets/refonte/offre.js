@@ -221,3 +221,4 @@ window.addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault
 window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('over'); });
 window.addEventListener('drop', (e) => { document.body.classList.remove('over'); if (hasFiles(e)) { e.preventDefault(); add([...e.dataTransfer.files]); } });
 translate();
+projetsDeLaBase.then((ok) => ok && render());

@@ -11,6 +11,7 @@ const DOMAINES = {
 };
 const URL_ = new URLSearchParams(location.search);
 class Component extends DCLogic {
+  componentDidMount() { projetsDeLaBase.then((ok) => ok && this.setState({})); }
   state = { vue: 'projets', q: '', dom: 'tous', lang: 'Tous', offre: '', offreOuverte: false, id: null, mot: URL_.get('k') || '', domaine: DOMAINES[URL_.get('domaine')] ? URL_.get('domaine') : '' };
   renderVals() {
     const s = this.state, q = s.q.trim().toLowerCase();
