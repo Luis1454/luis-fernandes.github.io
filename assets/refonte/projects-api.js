@@ -15,6 +15,18 @@ function reporterSurAccueil(listes, base, copie) {
   }
   return change;
 }
+// Les liens viennent toujours de la base, dans les deux langues : ceux écrits dans la page ne servent que si elle ne répond pas.
+function reporterLiens(langues, base) {
+  const parId = new Map(base.map((p) => [p.id, p]));
+  for (const [langue, d] of Object.entries(langues)) {
+    for (const carte of Object.values(d.lists).flat()) {
+      const p = parId.get(ALIAS_ACCUEIL[carte.id] || carte.id);
+      if (!p || (p.u || '') === (carte.url || '')) continue;
+      carte.url = p.u || '';
+      carte.linkLabel = carte.url.includes('youtu') ? (langue === 'fr' ? 'Voir la vidéo' : 'Watch the video') : d.code;
+    }
+  }
+}
 const projetsDeLaBase = fetch('https://portfolio-api.luisfernandestech.workers.dev/projets', { signal: AbortSignal.timeout(4000) })
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then(({ projets }) => {
