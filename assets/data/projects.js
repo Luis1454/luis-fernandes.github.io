@@ -13,7 +13,7 @@ window.PORTFOLIO_PROJECTS_DATA = [
     ],
     "summary": "NASA Student Launch high-velocity telemetry pipeline with Doppler compensation and sub-millisecond FSM sync.",
     "summary_fr": "Chaîne de télémétrie vol NASA Student Launch avec compensation Doppler et synchronisation FSM sous-milliseconde.",
-    "github": "https://github.com/Luis1454/LBR-26-Ground-Software",
+    "github": "https://github.com/Long-Beach-Rocketry/LBR-26-Ground-Software",
     "screenshot": "assets/project-art/lbr-telemetry.png",
     "featured": true
   },
